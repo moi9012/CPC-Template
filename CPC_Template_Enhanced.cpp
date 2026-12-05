@@ -5,6 +5,7 @@
  * Compiler Version: C++17 / C++20
  * Author Notes: Includes common headers, macros, fast I/O, and frequently used data structures.
  *               Suitable for platforms like Codeforces and CodeChef.
+ * Author: Maro0nrk
  * ============================================================================================
  */
 #include <iostream>
@@ -59,8 +60,8 @@ void solve() {
  * 说明：以下为带编号的速查片段，以注释形式保留，以免与主程序变量冲突；
  *       真正写题时把对应片段粘贴到 solve() 内部即可，注意多组数据要重置容器与数组。
  * ============================================================================================
- */
-/*
+ *
+ *
  * ---------------------------- 1. 常见变量 / 结构读入 ----------------------------
  *
  * (1) 读入一个 n 和数组 a（下标从 1 开始，配合 rep 宏最方便）
@@ -211,7 +212,7 @@ void solve() {
  *     // 从字符串 / 整数初始化
  *     bitset<MAXN> fromStr(string("10110"));
  *     bitset<MAXN> fromInt(123);
-/*
+ *
  * ---------------------------- 6. vector 初始化 / 容量 / 修改 ----------------------------
  *
  *     vector<int> v;                     // 空 vector
@@ -252,7 +253,7 @@ void solve() {
  *     sort(v.begin(), v.end());          // 升序排序
  *     v.erase(unique(v.begin(), v.end()), v.end()); // 去重（需先排序，经典三件套）
  *     auto it = lower_bound(v.begin(), v.end(), val); // 二分查找第一个 >= val 的位置
-/*
+ *
  * ---------------------------- 6.1 补充：vector 常用算法 (求和 / 二分 / 第k大) ----------------------------
  *
  *     // ======================== 1. 求和 ========================
@@ -302,10 +303,10 @@ void solve() {
  *     // 方法二：转化为第 (n - 1 - k) 小（推荐，省去额外的比较器开销）
  *     nth_element(v.begin(), v.begin() + (v.size() - 1 - k), v.end());
  *     int kth_max2 = v[v.size() - 1 - k];
- */
- */
+ *
+ *
 
-/*
+ *
  * ---------------------------- 7. priority_queue 初始化 / 操作 ----------------------------
  *
  *     // 默认是大根堆（堆顶是最大值）
@@ -344,7 +345,7 @@ void solve() {
  *     //    用一个哈希表或数组记录“已删除”标记，每次 top() 时检查标记，
  *     //    如果已删除就 pop() 掉，直到 top() 是有效元素。常用于带修改的 Dijkstra 或 Prim。
  */
- */
+ 
 
 int main() {
     ios::sync_with_stdio(false);
@@ -361,3 +362,14 @@ int main() {
 
     return 0;
 }
+
+/*
+ * ============================================================================================
+ * File Description: C++ Template for Competitive Programming (CPC)
+ * Template Source: https://github.com/moi9012/CPC-Template
+ * Compiler Version: C++17 / C++20
+ * Author Notes: Includes common headers, macros, fast I/O, and frequently used data structures.
+ *               Suitable for platforms like Codeforces and CodeChef.
+ * Author: Maro0nrk
+ * ============================================================================================
+ */

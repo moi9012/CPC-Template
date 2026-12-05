@@ -79,5 +79,6 @@ struct Dijkstra {
  * Compiler Version: C++17 / C++20
  * Author Notes: Includes common headers, macros, fast I/O, and frequently used data structures.
  *               Suitable for platforms like Codeforces and CodeChef.
+ * Author: Maro0nrk
  * ============================================================================================
  */
