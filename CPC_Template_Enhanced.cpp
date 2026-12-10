@@ -8,22 +8,22 @@
  * and Daimayuan. Author: Maro0nrk
  * ============================================================================================
  */
-#include <algorithm>
-#include <bitset>
-#include <climits>
-#include <cmath>
-#include <cstdio>
-#include <cstring>
-#include <functional>  // std::function
-#include <iostream>
-#include <map>
-#include <numeric>
-#include <queue>
-#include <set>
-#include <stack>
-#include <string>
-#include <utility>
-#include <vector>
+#include <algorithm>   // IWYU pragma: keep
+#include <bitset>      // IWYU pragma: keep
+#include <climits>     // IWYU pragma: keep
+#include <cmath>       // IWYU pragma: keep
+#include <cstdio>      // IWYU pragma: keep
+#include <cstring>     // IWYU pragma: keep
+#include <functional>  // IWYU pragma: keep
+#include <iostream>    // IWYU pragma: keep
+#include <map>         // IWYU pragma: keep
+#include <numeric>     // IWYU pragma: keep
+#include <queue>       // IWYU pragma: keep
+#include <set>         // IWYU pragma: keep
+#include <stack>       // IWYU pragma: keep
+#include <string>      // IWYU pragma: keep
+#include <utility>     // IWYU pragma: keep
+#include <vector>      // IWYU pragma: keep
 
 using namespace std;
 
@@ -300,8 +300,8 @@ void solve() {
  *
  *     // ======================== 3. 第 k 大 / 第 k 小 ========================
  *     // 需包含 <algorithm>。平均时间复杂度 O(N)，比排序 O(N log N) 快。
- *     // ⚠️ 注意：该函数会修改原数组！若需保留原序请先拷贝。k 从 0
- 开始计数。
+ *     // ⚠️
+ 注意：该函数会修改原数组！若需保留原序请先拷贝。k 从 0 开始计数。
  *
  *     // 【找第 k 小】 (0-indexed，例如 k=2 表示第 3 小)
  *     int k = 2;
