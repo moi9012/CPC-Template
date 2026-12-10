@@ -4,7 +4,7 @@
  * Template Source: https://github.com/moi9012/CPC-Template
  * Compiler Version: C++98 / C++11 / C++ 14 / C++17 / C++20 / C++23 / C++26
  * Author Notes: Includes common headers, macros, fast I/O, and frequently used data structures.
- *               Suitable for platforms like AtCoder, Codeforces, Nowcoder and Luogu. 
+ *               Suitable for platforms like AtCoder, Codeforces, Nowcoder and Daimayuan. 
  * Author: Maro0nrk
  * ============================================================================================
  */
@@ -369,7 +369,7 @@ int main() {
  * Template Source: https://github.com/moi9012/CPC-Template
  * Compiler Version: C++98 / C++11 / C++ 14 / C++17 / C++20 / C++23 / C++26
  * Author Notes: Includes common headers, macros, fast I/O, and frequently used data structures.
- *               Suitable for platforms like AtCoder, Codeforces, Nowcoder and Luogu. 
+ *               Suitable for platforms like AtCoder, Codeforces, Nowcoder and Daimayuan. 
  * Author: Maro0nrk
  * ============================================================================================
  */
