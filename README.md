@@ -184,7 +184,7 @@
     -   [P1196 [NOI2002] 银河英雄传说](https://www.luogu.com.cn/problem/P1196)：带权并查集经典题，维护节点到根的距离。
     -   [P2024 [NOI2001] 食物链](https://www.luogu.com.cn/problem/P2024)：三域/扩展域并查集代表作。
     -   [P3402 [模板] 可持久化并查集](https://www.luogu.com.cn/problem/P3402)：主席树维护并查集 `fa` 数组与深度的经典题。
-    -   <CF891C Envy>：可撤销并查集 + 离线处理。
+    -   [CF891C Envy](https://codeforces.com/problemset/problem/891/C)：可撤销并查集 + 离线处理。
 ---
 
 ## 🤝 贡献指南
