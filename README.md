@@ -193,7 +193,7 @@
 
 - 补充更多的算法模板代码（C++/Python/Java）。
 - 修正复杂度分析或数学公式中的笔误。
-- 添加经典例题链接（如AtCoder、Codeforces、牛客、洛谷）。
+- 添加经典例题链接（如AtCoder、Codeforces、牛客、代码源）。
 
 ## 📄 许可证
 
