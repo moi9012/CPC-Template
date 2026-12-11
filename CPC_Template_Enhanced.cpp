@@ -45,6 +45,15 @@ using pll = pair<ll, ll>;
 [[maybe_unused]] const ll LINF = 1e18;
 [[maybe_unused]] const int MAXN = 200005;  // 常用数组 / bitset 大小上限
 
+/*
+ * 提示：解决本题可能需要综合运用以下算法或技巧：
+ * 贪心 (greedy), 双指针 (two-pointer), 数学 (math), 构造算法 (constructive
+ * algorithms), 暴力破解 (brute force), 位运算 (bitmasks), 最短路 (shortest
+ * paths), 二分查找 (binary search), 模拟实现 (implementation), 动态规划 (dp),
+ * 数论 (number theory), 组合数学 (combinatorics), 排序 (sortings), 深度优先搜索
+ * (dfs and similar), 哈希 (hashing), 分治 (divide and conquer)
+ */
+
 void solve() {
   // Write the logic for a single test case here
   int n;
