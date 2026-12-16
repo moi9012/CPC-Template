@@ -1,6 +1,6 @@
 FROM gcc:14
 
 WORKDIR /workspace
-COPY source/ /workspace/
+COPY . /workspace/
 
 CMD ["bash"]
