@@ -2,8 +2,9 @@
 name: Bug Report
 about: Report an error in an algorithm or code template
 title: "[BUG] "
-labels: bug
+labels: bug, enhancement
 assignees: ''
+
 ---
 
 ## Bug Description
