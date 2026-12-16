@@ -1,0 +1,43 @@
+name: C++ Compile Check
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  compile:
+    name: Compile C++ Templates
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up GCC
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y g++
+
+      - name: Check C++ files
+        shell: bash
+        run: |
+          shopt -s nullglob
+          files=( *.cpp )
+
+          if [ ${#files[@]} -eq 0 ]; then
+            echo "No C++ files found."
+            exit 0
+          fi
+
+          for file in "${files[@]}"; do
+            echo "::group::Checking $file"
+            g++ -std=gnu++17 -fsyntax-only "$file"
+            echo "::endgroup::"
+          done
+
+          echo "All C++ files passed!"
