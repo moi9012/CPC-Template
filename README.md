@@ -1,7 +1,5 @@
 ![C++ Compile Check](https://github.com/moi9012/CPC-Template/actions/workflows/cpp-check.yml/badge.svg)
 
-# CPC-Template
-
 A C++ Competitive Programming Template.
 
 > **Status: Stable**
