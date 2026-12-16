@@ -2,6 +2,28 @@
 
 # CPC-Template
 
+A C++ Competitive Programming Template.
+
+> **Status: Stable**
+>
+> CPC-Template is a completed and maintained project.
+> The core features are considered stable. Future updates will
+> focus on bug fixes, compatibility, security, and documentation.
+
+## Current Version
+
+The latest stable version is **3.1**.
+
+## Maintenance Policy
+
+- Core features are considered complete.
+- No major features are planned.
+- Bug fixes and compatibility updates are welcome.
+- Documentation improvements are welcome.
+- New releases will be published only when necessary.
+
+# CPC-Template
+
 A modern **C++23 Competitive Programming Library** for algorithm learning, competitive programming, and knowledge sharing.
 
 ## Features
