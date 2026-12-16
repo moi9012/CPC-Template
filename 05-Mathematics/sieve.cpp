@@ -4,6 +4,7 @@ using namespace std;
 vector<int> primes;    // 存储筛选出的素数
 vector<bool> is_comp;  // 标记数组，is_comp[i] = true 表示 i 是合数
 
+using ll = long long;
 /*
  * ================== 线性筛 (欧拉筛) ==================
  * 【核心思想】
@@ -44,6 +45,11 @@ void get_primes(int n) {
       if (i % p == 0) break;
     }
   }
+}
+
+int main() {
+
+  return 0;
 }
 
 /*

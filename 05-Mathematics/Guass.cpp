@@ -1,8 +1,13 @@
+#include <iostream>
+#include <vector>
+
+using namespace std;
+using ll = long long;
+
 // 高斯消元竞赛模板
 // 包含三种版本：实数（Gauss-Jordan）、异或方程组（bitset）、模质数
 // 所有接口变量均带注释
 
-using ll = long long;
 
 /* ==================== 一、实数高斯消元（Gauss-Jordan） ==================== */
 
@@ -154,5 +159,10 @@ int gauss_mod(vector<vector<ll>> &a, int n, ll p) {
       if (a[i][n] % p) return 2;
     return 1;
   }
+  return 0;
+}
+
+int main() {
+
   return 0;
 }

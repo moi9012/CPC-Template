@@ -1,5 +1,7 @@
+#include <iostream>
 #include <vector>
 using namespace std;
+using ll = long long;
 
 vector<int> primes;    // 素数表
 vector<bool> is_comp;  // 合数标记数组
@@ -66,6 +68,11 @@ void get_num_theory(int n) {
       }
     }
   }
+}
+
+int main() {
+
+  return 0;
 }
 
 /*

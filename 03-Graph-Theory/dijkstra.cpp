@@ -3,6 +3,8 @@
 #include <vector>
 using namespace std;
 
+#define pb push_back
+
 typedef long long ll;
 typedef pair<int, int> pii;
 typedef pair<ll, ll> pll;
@@ -72,6 +74,11 @@ struct Dijkstra {
     }
   }
 };
+
+int main() {
+
+  return 0;
+}
 
 /*
  * ============================================================================================

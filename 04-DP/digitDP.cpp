@@ -1,3 +1,10 @@
+#include <iostream>
+#include <vector>
+#include <cstring>
+
+using namespace std;
+using ll = long long;
+
 /*
  * ================== 数位 DP (Digit DP) 模板 ==================
  * 【核心思想】
@@ -66,6 +73,11 @@ ll solve(ll N) {
   s = to_string(N);
   memset(memo, -1, sizeof(memo));
   return dfs(0, true);
+}
+
+int main() {
+
+  return 0;
 }
 
 /*

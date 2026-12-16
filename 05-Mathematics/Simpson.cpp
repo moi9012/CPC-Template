@@ -1,3 +1,8 @@
+#include <iostream>
+#include <iomanip>
+
+using namespace std;
+
 // 自适应辛普森积分模板
 // 包含：三点辛普森公式、复合辛普森（固定步数）、自适应辛普森（ASI）
 

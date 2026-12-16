@@ -1,3 +1,22 @@
+#include <iostream>
+#include <vector>
+
+using namespace std;
+using ll = long long;
+
+ll qpow(ll a, ll b, ll p) {
+  ll res = 1 % p;
+  a %= p;
+  while (b > 0) {
+    if (b & 1) res = res * a % p;
+    a = a * a % p;
+    b >>= 1;
+  }
+  return res;
+}
+
+ll inv(ll a, ll p) { return qpow(a, p - 2, p); }
+
 /*
  * ================== 拉格朗日插值 ==================
  * 【核心思想】
@@ -46,6 +65,11 @@ ll lagrange(vector<ll> &x, vector<ll> &y, ll X, ll p) {
   }
 
   return res;
+}
+
+int main() {
+
+  return 0;
 }
 
 /*

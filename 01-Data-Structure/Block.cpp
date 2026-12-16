@@ -1,3 +1,9 @@
+#include <iostream>
+#include <vector>
+
+using namespace std;
+using ll = long long;
+
 struct Block {
   vector<ll> a;  // 原数组，存储每个元素的真实值（不含整块懒标记）
   vector<ll> add;  // 懒标记数组，add[i] 表示第 i 块整体需要加上的值
@@ -91,6 +97,11 @@ struct Block {
     return res;
   }
 };
+
+int main() {
+
+  return 0;
+}
 
 /*
  * ============================================================================================

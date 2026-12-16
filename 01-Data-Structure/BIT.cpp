@@ -1,5 +1,7 @@
+#include <iostream>
 #include <vector>
 using namespace std;
+using ll = long long;
 
 struct BIT {
   vector<ll> tr;  // 树状数组核心数组，tr[i] 维护以 i 为右端点、长度为 lowbit(i)
@@ -54,6 +56,11 @@ struct BIT {
   // 区间查询：求 [l, r] 的和（利用前缀和差分）
   ll query(int l, int r) { return query(r) - query(l - 1); }
 };
+
+int main() {
+
+  return 0;
+}
 
 /*
  * ============================================================================================
