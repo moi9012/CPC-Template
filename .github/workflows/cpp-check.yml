@@ -23,21 +23,38 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y g++
 
-      - name: Check C++ files
+      - name: Check all C++ files
         shell: bash
         run: |
-          shopt -s nullglob
-          files=( *.cpp )
+          mapfile -d '' files < <(
+            find . \
+              -type d \( -name .git -o -name build \) -prune \
+              -o -type f -name '*.cpp' -print0
+          )
 
           if [ ${#files[@]} -eq 0 ]; then
             echo "No C++ files found."
             exit 0
           fi
 
+          echo "Found ${#files[@]} C++ files."
+
+          failed=0
+
           for file in "${files[@]}"; do
             echo "::group::Checking $file"
-            g++ -std=gnu++17 -fsyntax-only "$file"
+
+            if ! g++ -std=gnu++17 -fsyntax-only "$file"; then
+              echo "::error file=$file::Compilation failed"
+              failed=1
+            fi
+
             echo "::endgroup::"
           done
+
+          if [ "$failed" -ne 0 ]; then
+            echo "Some C++ files failed compilation."
+            exit 1
+          fi
 
           echo "All C++ files passed!"
