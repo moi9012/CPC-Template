@@ -66,6 +66,22 @@ jobs:
             dist/CPC-Template-${{ env.PACKAGE_VERSION }}.tar.gz
             dist/SHA256SUMS
 
+      - name: Get Dockerfile from main branch
+        uses: actions/checkout@v6
+        with:
+          ref: main
+          path: dockerfile-source
+
+      - name: Prepare Docker build context
+        shell: bash
+        run: |
+          set -euo pipefail
+          cp dockerfile-source/Dockerfile ./Dockerfile
+          if [ -f dockerfile-source/.dockerignore ]; then
+            cp dockerfile-source/.dockerignore ./.dockerignore
+          fi
+          rm -rf dockerfile-source
+
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v3
 
