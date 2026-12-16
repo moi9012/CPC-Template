@@ -39,6 +39,27 @@ cd CPC-Template
 
 Browse the corresponding category and include the required header files in your solution.
 
+## Download a Release Package
+
+Pre-built source archives are published on the [GitHub Releases](https://github.com/moi9012/CPC-Template/releases) page.
+
+Each version provides:
+
+- **ZIP archive** — convenient for Windows and general use.
+- **TAR.GZ archive** — convenient for Linux and macOS.
+- **SHA256SUMS** — checksums for verifying downloaded archives.
+
+To download the latest stable package, visit [Latest Release](https://github.com/moi9012/CPC-Template/releases/latest).
+
+To create a new release, push a semantic version tag (for example, `v1.2.3`):
+
+```bash
+git tag v1.2.3
+git push origin v1.2.3
+```
+
+GitHub Actions will automatically package the tracked files at that tag and attach the archives and checksum file to the corresponding GitHub Release. Tags containing a hyphen (such as `v1.2.3-rc.1`) are published as prereleases.
+
 ## Compilation
 
 The project uses **C++23**.
