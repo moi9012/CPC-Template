@@ -1,3 +1,5 @@
+![C++ Compile Check](https://github.com/moi9012/CPC-Template/actions/workflows/cpp-check.yml/badge.svg)
+
 # CPC-Template
 
 A modern **C++23 Competitive Programming Library** for algorithm learning, competitive programming, and knowledge sharing.
