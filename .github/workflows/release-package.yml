@@ -1,43 +1,54 @@
-name: Package and Release
+name: Package and Publish
 
 on:
   push:
     tags:
       - "v*.*.*"
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: "Existing Git tag to package (for example: Orgnize)"
+        required: true
+        default: "Orgnize"
+        type: string
+      package_version:
+        description: "Release asset version (for example: 3.1)"
+        required: true
+        default: "3.1"
+        type: string
 
 permissions:
   contents: write
+  packages: write
 
 concurrency:
-  group: release-${{ github.ref }}
+  group: publish-${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
-  package:
-    name: Build source packages
+  package-and-publish:
     runs-on: ubuntu-latest
+    env:
+      RELEASE_TAG: ${{ inputs.release_tag || github.ref_name }}
+      PACKAGE_VERSION: ${{ inputs.package_version || github.ref_name }}
 
     steps:
-      - name: Checkout repository
+      - name: Checkout release source
         uses: actions/checkout@v6
         with:
+          ref: ${{ inputs.release_tag || github.ref }}
           fetch-depth: 0
 
-      - name: Prepare release packages
+      - name: Create source archives and checksums
         shell: bash
-        env:
-          TAG_NAME: ${{ github.ref_name }}
         run: |
           set -euo pipefail
-
-          PACKAGE_NAME="CPC-Template-${TAG_NAME}"
+          PACKAGE_NAME="CPC-Template-${PACKAGE_VERSION}"
           mkdir -p dist
 
-          # Package tracked source files only; exclude Git metadata.
-          git archive --format=zip --prefix="${PACKAGE_NAME}/" "${GITHUB_SHA}" \
+          git archive --format=zip --prefix="${PACKAGE_NAME}/" "${RELEASE_TAG}" \
             -o "dist/${PACKAGE_NAME}.zip"
-
-          git archive --format=tar --prefix="${PACKAGE_NAME}/" "${GITHUB_SHA}" \
+          git archive --format=tar --prefix="${PACKAGE_NAME}/" "${RELEASE_TAG}" \
             | gzip -n > "dist/${PACKAGE_NAME}.tar.gz"
 
           (
@@ -45,18 +56,31 @@ jobs:
             sha256sum "${PACKAGE_NAME}.zip" "${PACKAGE_NAME}.tar.gz" > SHA256SUMS
           )
 
-          echo "Created release packages:"
-          ls -lh dist
-
-      - name: Publish GitHub Release
+      - name: Upload assets to GitHub Release
         uses: softprops/action-gh-release@v3
         with:
-          name: CPC-Template ${{ github.ref_name }}
-          generate_release_notes: true
-          prerelease: ${{ contains(github.ref_name, '-') }}
-          make_latest: ${{ !contains(github.ref_name, '-') }}
+          tag_name: ${{ env.RELEASE_TAG }}
           fail_on_unmatched_files: true
           files: |
-            dist/CPC-Template-${{ github.ref_name }}.zip
-            dist/CPC-Template-${{ github.ref_name }}.tar.gz
+            dist/CPC-Template-${{ env.PACKAGE_VERSION }}.zip
+            dist/CPC-Template-${{ env.PACKAGE_VERSION }}.tar.gz
             dist/SHA256SUMS
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Log in to GitHub Container Registry
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build and push GCC 14 development image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: true
+          tags: |
+            ghcr.io/${{ github.repository_owner }}/cpc-template:${{ env.PACKAGE_VERSION }}
+            ghcr.io/${{ github.repository_owner }}/cpc-template:latest
