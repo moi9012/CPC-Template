@@ -16,6 +16,7 @@ Data-structure suites use a 2-second per-case timeout. Mature suites target 20�
 | Dijkstra | [CSES 1671 — Shortest Routes I](https://cses.fi/problemset/task/1671/) | 25 graphs, 6,662 edges | 5 designed / 20 deterministic random | 2 s |
 | LCA | [CSES 1688 — Company Queries II](https://cses.fi/problemset/task/1688/) (multi-case fixture adaptation) | 25 trees, 7,201 queries | 5 designed / 20 deterministic random | 2 s |
 | Tree Diameter | [CSES 1131 — Tree Diameter](https://cses.fi/problemset/task/1131/) (multi-case fixture adaptation) | 25 trees | 5 designed / 20 deterministic random | 2 s |
+| Euler Tour | [CSES 1137 — Subtree Queries](https://cses.fi/problemset/task/1137/) (multi-case fixture adaptation) | 25 trees, 7,000 operations | 5 designed / 20 deterministic random | 2 s |
 
 Sparse Table fixtures can be regenerated with `python3 tests/generate_sparse_table.py`. Expected answers are computed by direct scanning.
 
@@ -26,3 +27,5 @@ LCA fixtures can be regenerated with `python3 tests/generate_lca.py`. Expected a
 Standalone submissions are compiled without CPCL include paths and tested against the same fixtures.
 
 Tree Diameter fixtures can be regenerated with `python3 tests/generate_tree_diameter.py`. Expected diameters are computed with an independent two-sweep BFS.
+
+Euler Tour fixtures can be regenerated with `python3 tests/generate_euler_tour.py`. Expected subtree sums are computed by directly scanning each flattened subtree interval.
