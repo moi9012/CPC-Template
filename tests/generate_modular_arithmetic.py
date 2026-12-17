@@ -32,7 +32,7 @@ def main():
         elif typ == 2:
             operations.append((2, rng.between(1, p - 1), p))
         else:
-            operations.append((3, rng.between(1, p - 1), p))
+            operations.append((3, rng.between(1, min(1000, p - 1)), p))
 
     input_lines = [str(len(operations))]
     answers = []
