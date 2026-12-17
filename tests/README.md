@@ -22,6 +22,7 @@ Data-structure suites use a 2-second per-case timeout. Mature suites target 20â€
 | MCMF | Minimum-Cost Maximum Flow / Maximum Gain | 103 networks | 3 designed / 100 deterministic random | 2 s |
 | Tarjan / TwoSAT | SCC / 2-SAT feasibility | 104 formulas | 4 designed / 100 deterministic random | 2 s |
 | Linear Sieve | Prime enumeration up to n | 108 limits | 8 designed / 100 deterministic random | 2 s |
+| Euler Phi / Mobius | Values of phi(i) and mu(i), 1 <= i <= n | 107 limits | 7 designed / 100 deterministic random | 2 s |
 
 Sparse Table fixtures can be regenerated with `python3 tests/generate_sparse_table.py`. Expected answers are computed by direct scanning.
 
@@ -44,3 +45,5 @@ MCMF fixtures can be regenerated with `python3 tests/generate_mcmf.py`. Expected
 Tarjan / TwoSAT fixtures can be regenerated with `python3 tests/generate_tarjan.py`. Expected satisfiability is computed by exhaustive Boolean assignments. The standalone TwoSAT submission is validated with a checker that accepts any satisfying assignment.
 
 Linear Sieve fixtures can be regenerated with `python3 tests/generate_prime_sieve.py`. Expected primes are computed independently by trial division.
+
+Euler Phi / Mobius fixtures can be regenerated with `python3 tests/generate_phi_mobius.py`. Expected values are computed independently using gcd counting and prime factorization.
