@@ -1,4 +1,4 @@
-name: CPC Library Tests
+name: CPCL Library Tests
 
 on:
   push:
