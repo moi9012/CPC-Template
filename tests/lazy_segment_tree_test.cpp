@@ -37,7 +37,7 @@ static void test_basic_operations() {
   st.range_add(0, 5, -2);
   assert(st.range_sum(0, 5) == 35);
   assert(st.range_sum(2, 3) == 11);
-  assert(st.range_sum(0, 2) == 11);
+  assert(st.range_sum(0, 2) == 9);
 }
 
 static void test_boundaries_and_overlapping_updates() {
@@ -53,7 +53,7 @@ static void test_boundaries_and_overlapping_updates() {
   tree.range_add(0, 8, 3);
   tree.range_add(2, 7, 4);
   tree.range_add(4, 8, -2);
-  assert(tree.range_sum(0, 8) == 34);
+  assert(tree.range_sum(0, 8) == 36);
   assert(tree.range_sum(0, 2) == 6);
   assert(tree.range_sum(2, 4) == 14);
   assert(tree.range_sum(4, 7) == 15);
