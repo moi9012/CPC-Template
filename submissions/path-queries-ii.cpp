@@ -75,7 +75,7 @@ struct HeavyLightDecomposition {
   int n, tim;
   vector<vector<int>> g;
   vector<int> fa, dep, sz, son, top, dfn, rnk;
-  LazySegmentTree* seg = nullptr;
+  unique_ptr<LazySegmentTree> seg;
 
   explicit HeavyLightDecomposition(int n)
       : n(n), tim(0), g(n), fa(n, -1), dep(n), sz(n, 1),
@@ -129,7 +129,7 @@ struct HeavyLightDecomposition {
     dfs2(root);
     vector<ll> base(n);
     for (int u = 0; u < n; ++u) base[dfn[u]] = a[u];
-    seg = new LazySegmentTree(base);
+    seg = make_unique<LazySegmentTree>(base);
   }
 
   void path_update(int u, int v, ll k) {
