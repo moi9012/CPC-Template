@@ -56,6 +56,11 @@ jobs:
             failed=1
           fi
 
+          if ! g++ -std=gnu++17 -fsyntax-only submissions/segment-tree-dynamic-range-minimum.cpp; then
+            echo "::error file=submissions/segment-tree-dynamic-range-minimum.cpp::Standalone OJ compilation failed"
+            failed=1
+          fi
+
           if [ "$failed" -ne 0 ]; then
             echo "Some C++ files failed compilation."
             exit 1
