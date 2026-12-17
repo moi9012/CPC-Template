@@ -1,12 +1,12 @@
-![C++ Compile Check](https://github.com/moi9012/CPL/actions/workflows/cpp-check.yml/badge.svg)
+![C++ Compile Check](https://github.com/moi9012/CPC-Template/actions/workflows/cpp-check.yml/badge.svg)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
 A reusable, header-only **C++17 Competitive Programming Library** and algorithm template collection.
 
-> **Status: CPL 4.0 is under development**
+> **Status: CPCL 4.0 is under development**
 >
 > Version 3.1 remains the latest stable release. The `cpl-4.0` branch is building a
-> reusable header-only library with direct `#include <CPL/...>` usage and CMake integration.
+> reusable header-only library with direct `#include <CPCL/...>` usage and CMake integration.
 > Existing standalone algorithm templates are being preserved during the migration.
 
 ## Versions
@@ -14,12 +14,12 @@ A reusable, header-only **C++17 Competitive Programming Library** and algorithm 
 - **Stable:** 3.1
 - **Development:** 4.0 (minimum C++ standard: C++17)
 
-## CPL 4.0 goals
+## CPCL 4.0 goals
 
 - **Header-only:** Include individual modules directly, without compiling a separate library.
 - **C++17:** C++17 is the minimum supported language standard.
-- **Modular API:** Public headers use the `CPC` namespace and explicit dependencies.
-- **CMake integration:** Provides the `CPL::Library` interface target and installable headers.
+- **Modular API:** Public headers use the `CPCL` namespace and explicit dependencies.
+- **CMake integration:** Provides the `CPCL::CPCL` interface target and installable headers.
 - **Learning-friendly:** The existing numbered `.cpp` template directories remain available.
 
 
@@ -44,8 +44,8 @@ A reusable, header-only **C++17 Competitive Programming Library** and algorithm 
 Clone the repository:
 
 ```bash
-git clone https://github.com/moi9012/CPL.git
-cd CPL
+git clone https://github.com/moi9012/CPC-Template.git
+cd CPC-Template
 ```
 
 ### Direct include
@@ -59,10 +59,10 @@ g++ -std=c++17 -O2 -I./include main.cpp -o main
 Then include a module in your source file:
 
 ```cpp
-#include <CPL/DS/DSU.hpp>
+#include <CPCL/DS/DSU.hpp>
 
 int main() {
-    CPL::DSU dsu(10);
+    CPCL::DSU dsu(10);
     dsu.unite(0, 1);
     return dsu.connected(0, 1) ? 0 : 1;
 }
@@ -71,21 +71,21 @@ int main() {
 ### CMake subdirectory integration
 
 ```cmake
-add_subdirectory(path/to/CPL)
-target_link_libraries(your_target PRIVATE CPL::Library)
+add_subdirectory(path/to/CPCL)
+target_link_libraries(your_target PRIVATE CPCL::Library)
 ```
 
 ### Build and run tests
 
 ```bash
-cmake -S . -B build -DCPL_BUILD_TESTS=ON
+cmake -S . -B build -DCPCL_BUILD_TESTS=ON
 cmake --build build --parallel
 ctest --test-dir build --output-on-failure
 ```
 
 ## Download a Release Package
 
-Pre-built source archives are published on the [GitHub Releases](https://github.com/moi9012/CPL/releases) page.
+Pre-built source archives are published on the [GitHub Releases](https://github.com/moi9012/CPC-Template/releases) page.
 
 Each version provides:
 
@@ -93,7 +93,7 @@ Each version provides:
 - **TAR.GZ archive** — convenient for Linux and macOS.
 - **SHA256SUMS** — checksums for verifying downloaded archives.
 
-To download the latest stable package, visit [Latest Release](https://github.com/moi9012/CPL/releases/latest).
+To download the latest stable package, visit [Latest Release](https://github.com/moi9012/CPC-Template/releases/latest).
 
 To create a new release, push a semantic version tag (for example, `v1.2.3`):
 
