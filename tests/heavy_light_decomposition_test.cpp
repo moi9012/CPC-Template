@@ -35,7 +35,11 @@ static void check_tree(int n,const std::vector<std::pair<int,int>>& edges,int ro
     assert(hld.lca(s,t)==([&](){int a=s,b=t;while(dep[a]>dep[b])a=par[a];while(dep[b]>dep[a])b=par[b];while(a!=b)a=par[a],b=par[b];return a;})());
     auto edge_segs=hld.path_segments(s,t,true);std::vector<int> edge_nodes;
     for(auto seg:edge_segs){if(seg.reversed)for(int p=seg.r-1;p>=seg.l;--p)edge_nodes.push_back(hld.vertex_at(p));else for(int p=seg.l;p<seg.r;++p)edge_nodes.push_back(hld.vertex_at(p));}
-    std::vector<int> expected_edges(expected.begin()+1,expected.end());
+    std::vector<int> expected_edges;
+    for(int i=1;i<(int)expected.size();++i) {
+      int a=expected[i-1],b=expected[i];
+      expected_edges.push_back(dep[a]>dep[b]?a:b);
+    }
     assert(edge_nodes==expected_edges);
   }
 }
