@@ -55,10 +55,14 @@ jobs:
             submissions/bit-dynamic-range-sum.cpp \
             submissions/segment-tree-dynamic-range-minimum.cpp \
             submissions/sparse-table-static-range-min-max.cpp \
-            submissions/dijkstra-shortest-routes.cpp; do
+            submissions/dijkstra-shortest-routes.cpp \
+            submissions/lca-company-queries-ii.cpp; do
+            echo "::group::Standalone OJ check: $file"
+            if ! g++ -std=gnu++17 -fsyntax-only "$file"; then
               echo "::error file=$file::Standalone OJ compilation failed"
               failed=1
             fi
+            echo "::endgroup::"
           done
 
           if [ "$failed" -ne 0 ]; then
