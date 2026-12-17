@@ -57,7 +57,7 @@ int main(int argc, char** argv) {
   CPCL::BIT<long long> bit(a);
 
   while (q--) {
-    int type, x, y;
+    int type, x;\n    long long y;
     std::cin >> type >> x >> y;
     if (type == 1) {
       bit.add(x, static_cast<long long>(y) - a[x - 1]);
