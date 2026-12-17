@@ -21,6 +21,7 @@ Data-structure suites use a 2-second per-case timeout. Mature suites target 20â€
 | Dinic | Maximum Flow / Minimum Cut (directed and undirected edges) | 104 graphs | 4 designed / 100 deterministic random | 2 s |
 | MCMF | Minimum-Cost Maximum Flow / Maximum Gain | 103 networks | 3 designed / 100 deterministic random | 2 s |
 | Tarjan / TwoSAT | SCC / 2-SAT feasibility | 104 formulas | 4 designed / 100 deterministic random | 2 s |
+| Linear Sieve | Prime enumeration up to n | 108 limits | 8 designed / 100 deterministic random | 2 s |
 
 Sparse Table fixtures can be regenerated with `python3 tests/generate_sparse_table.py`. Expected answers are computed by direct scanning.
 
@@ -41,3 +42,5 @@ Dinic fixtures can be regenerated with `python3 tests/generate_dinic.py`. Expect
 MCMF fixtures can be regenerated with `python3 tests/generate_mcmf.py`. Expected flow and cost results are computed by exhaustive enumeration of feasible edge flows on small directed acyclic networks.
 
 Tarjan / TwoSAT fixtures can be regenerated with `python3 tests/generate_tarjan.py`. Expected satisfiability is computed by exhaustive Boolean assignments. The standalone TwoSAT submission is validated with a checker that accepts any satisfying assignment.
+
+Linear Sieve fixtures can be regenerated with `python3 tests/generate_prime_sieve.py`. Expected primes are computed independently by trial division.
