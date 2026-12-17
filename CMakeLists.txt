@@ -122,6 +122,25 @@ if(CPCL_BUILD_TESTS)
                 $<TARGET_FILE:cpcl_mcmf_submission>
                 --data ${CMAKE_CURRENT_SOURCE_DIR}/tests/data/mcmf-problem --timeout 2)
 
+    add_executable(cpcl_tarjan_test tests/tarjan_test.cpp)
+    target_link_libraries(cpcl_tarjan_test PRIVATE CPCL::CPCL)
+    add_test(NAME cpcl_tarjan_unit_test COMMAND cpcl_tarjan_test)
+    add_executable(cpcl_tarjan_problem tests/tarjan_runner.cpp)
+    target_link_libraries(cpcl_tarjan_problem PRIVATE CPCL::CPCL)
+    target_compile_definitions(cpcl_tarjan_problem PRIVATE CPCL_FILE_IO)
+    add_test(NAME cpcl_tarjan_problem_tests
+        COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/tests/compare.py
+                $<TARGET_FILE:cpcl_tarjan_problem>
+                --data ${CMAKE_CURRENT_SOURCE_DIR}/tests/data/tarjan-problem --timeout 2)
+    # The standalone TwoSAT submission is validated with a checker because
+    # any satisfying assignment is accepted by the problem.
+    add_executable(cpcl_tarjan_submission_oj submissions/two-sat.cpp)
+    add_test(NAME cpcl_tarjan_submission_tests
+        COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/tests/check_two_sat.py
+                $<TARGET_FILE:cpcl_tarjan_submission_oj>
+                ${CMAKE_CURRENT_SOURCE_DIR}/tests/data/tarjan-problem/01.in
+                ${CMAKE_CURRENT_SOURCE_DIR}/tests/data/tarjan-problem/01.ans)
+
     add_executable(cpcl_dijkstra_test tests/dijkstra_test.cpp)
     target_link_libraries(cpcl_dijkstra_test PRIVATE CPCL::CPCL)
     add_test(NAME cpcl_dijkstra_unit_test COMMAND cpcl_dijkstra_test)
