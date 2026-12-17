@@ -3,6 +3,7 @@
 
 import argparse
 import difflib
+import resource
 import shutil
 import subprocess
 import sys
@@ -16,6 +17,8 @@ def main() -> int:
     parser.add_argument("--data", type=Path, required=True)
     parser.add_argument("--timeout", type=float, default=1.0,
                         help="Time limit for each test case, in seconds")
+    parser.add_argument("--memory", type=int, default=256,
+                        help="Memory limit for each test case, in MiB (default: 256)")
     args = parser.parse_args()
 
     executable = Path(args.program).resolve()
@@ -27,6 +30,11 @@ def main() -> int:
     if not cases:
         print(f"[ERROR] no .in files in {args.data}", file=sys.stderr)
         return 2
+
+    memory_limit = args.memory * 1024 * 1024
+
+    def set_memory_limit() -> None:
+        resource.setrlimit(resource.RLIMIT_AS, (memory_limit, memory_limit))
 
     passed = failed = 0
     for input_file in cases:
@@ -50,6 +58,7 @@ def main() -> int:
                     text=True,
                     timeout=args.timeout,
                     check=False,
+                    preexec_fn=set_memory_limit,
                 )
             except subprocess.TimeoutExpired:
                 print(f"[TLE] {case}: exceeded {args.timeout:.2f}s")
