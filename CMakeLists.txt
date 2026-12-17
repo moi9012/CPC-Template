@@ -14,9 +14,23 @@ target_compile_features(CPCL INTERFACE cxx_std_17)
 option(CPCL_BUILD_TESTS "Build CPCL tests" ON)
 if(CPCL_BUILD_TESTS)
     enable_testing()
+    find_package(Python3 COMPONENTS Interpreter REQUIRED)
+
+    # Assertion-based unit tests.
     add_executable(cpcl_dsu_test tests/dsu_test.cpp)
     target_link_libraries(cpcl_dsu_test PRIVATE CPCL::CPCL)
-    add_test(NAME cpcl_dsu_test COMMAND cpcl_dsu_test)
+    add_test(NAME cpcl_dsu_unit_test COMMAND cpcl_dsu_test)
+
+    # Input/output tests against checked-in test data.
+    add_executable(cpcl_dsu_runner tests/dsu_runner.cpp)
+    target_link_libraries(cpcl_dsu_runner PRIVATE CPCL::CPCL)
+    add_test(
+        NAME cpcl_dsu_io_test
+        COMMAND ${Python3_EXECUTABLE}
+                ${CMAKE_CURRENT_SOURCE_DIR}/tests/compare.py
+                $<TARGET_FILE:cpcl_dsu_runner>
+                --data ${CMAKE_CURRENT_SOURCE_DIR}/tests/data
+    )
 endif()
 
 include(GNUInstallDirs)
