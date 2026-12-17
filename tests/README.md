@@ -18,7 +18,8 @@ Data-structure suites use a 2-second per-case timeout. Mature suites target 20�
 | Tree Diameter | [CSES 1131 — Tree Diameter](https://cses.fi/problemset/task/1131/) (multi-case fixture adaptation) | 25 trees | 5 designed / 20 deterministic random | 2 s |
 | Euler Tour | [CSES 1137 — Subtree Queries](https://cses.fi/problemset/task/1137/) (multi-case fixture adaptation) | 25 trees, 7,000 operations | 5 designed / 20 deterministic random | 2 s |
 | Heavy-Light Decomposition | Path Add / Path Sum / Subtree Add / Subtree Sum | 25 trees, 7,550 operations | 5 designed / 20 deterministic random | 2 s |
-| Dinic | Maximum Flow / Minimum Cut (directed and undirected edges) | 104 graphs | 4 designed / 100 deterministic random | 2 s |\n| MCMF | Minimum-Cost Maximum Flow / Maximum Gain | 103 networks | 3 designed / 100 deterministic random | 2 s |
+| Dinic | Maximum Flow / Minimum Cut (directed and undirected edges) | 104 graphs | 4 designed / 100 deterministic random | 2 s |
+| MCMF | Minimum-Cost Maximum Flow / Maximum Gain | 103 networks | 3 designed / 100 deterministic random | 2 s |\n| MCMF | Minimum-Cost Maximum Flow / Maximum Gain | 103 networks | 3 designed / 100 deterministic random | 2 s |
 
 Sparse Table fixtures can be regenerated with `python3 tests/generate_sparse_table.py`. Expected answers are computed by direct scanning.
 
@@ -34,4 +35,6 @@ Euler Tour fixtures can be regenerated with `python3 tests/generate_euler_tour.p
 
 Heavy-Light Decomposition fixtures can be regenerated with `python3 tests/generate_heavy_light_decomposition.py`. Expected path and subtree sums are computed by explicitly traversing the corresponding vertices, independently of HLD and the segment tree.
 
-Dinic fixtures can be regenerated with `python3 tests/generate_dinic.py`. Expected maximum flows are computed by exhaustive minimum-cut enumeration on small graphs.\n\nMCMF fixtures can be regenerated with `python3 tests/generate_mcmf.py`. Expected flow and cost results are computed by exhaustive enumeration of feasible edge flows on small directed acyclic networks.
+Dinic fixtures can be regenerated with `python3 tests/generate_dinic.py`. Expected maximum flows are computed by exhaustive minimum-cut enumeration on small graphs.
+
+MCMF fixtures can be regenerated with `python3 tests/generate_mcmf.py`. Expected flow and cost results are computed by exhaustive enumeration of feasible edge flows on small directed acyclic networks.\n\nMCMF fixtures can be regenerated with `python3 tests/generate_mcmf.py`. Expected flow and cost results are computed by exhaustive enumeration of feasible edge flows on small directed acyclic networks.
