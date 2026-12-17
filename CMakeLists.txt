@@ -47,6 +47,24 @@ if(CPCL_BUILD_TESTS)
                 $<TARGET_FILE:cpcl_phi_mobius_submission>
                 --data ${CMAKE_CURRENT_SOURCE_DIR}/tests/data/phi-mobius-problem --timeout 2)
 
+    add_executable(cpcl_euclid_test tests/euclid_test.cpp)
+    target_link_libraries(cpcl_euclid_test PRIVATE CPCL::CPCL)
+    add_test(NAME cpcl_euclid_unit_test COMMAND cpcl_euclid_test)
+    add_executable(cpcl_euclid_problem tests/euclid_runner.cpp)
+    target_link_libraries(cpcl_euclid_problem PRIVATE CPCL::CPCL)
+    target_compile_definitions(cpcl_euclid_problem PRIVATE CPCL_FILE_IO)
+    add_test(NAME cpcl_euclid_problem_tests
+        COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/tests/compare.py
+                $<TARGET_FILE:cpcl_euclid_problem>
+                --data ${CMAKE_CURRENT_SOURCE_DIR}/tests/data/euclid-problem --timeout 2)
+    add_executable(cpcl_euclid_submission_oj submissions/euclidean-algorithms.cpp)
+    add_executable(cpcl_euclid_submission submissions/euclidean-algorithms.cpp)
+    target_compile_definitions(cpcl_euclid_submission PRIVATE CPCL_FILE_IO)
+    add_test(NAME cpcl_euclid_submission_tests
+        COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/tests/compare.py
+                $<TARGET_FILE:cpcl_euclid_submission>
+                --data ${CMAKE_CURRENT_SOURCE_DIR}/tests/data/euclid-problem --timeout 2)
+
     add_executable(cpcl_dsu_test tests/dsu_test.cpp)
     target_link_libraries(cpcl_dsu_test PRIVATE CPCL::CPCL)
     add_test(NAME cpcl_dsu_unit_test COMMAND cpcl_dsu_test)
