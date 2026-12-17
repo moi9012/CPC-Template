@@ -58,7 +58,8 @@ jobs:
             submissions/dijkstra-shortest-routes.cpp \
             submissions/lca-company-queries-ii.cpp \
             submissions/tree-diameter.cpp \
-            submissions/subtree-queries.cpp; do
+            submissions/subtree-queries.cpp \
+            submissions/path-queries-ii.cpp; do
             echo "::group::Standalone OJ check: $file"
             if ! g++ -std=gnu++17 -fsyntax-only "$file"; then
               echo "::error file=$file::Standalone OJ compilation failed"
