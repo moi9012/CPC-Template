@@ -1,29 +1,21 @@
 #!/usr/bin/env python3
-"""Run a program against every .in/.out pair in a test-data directory."""
+"""Run one solution against every .in/.ans pair; each run writes <case>.out."""
 
 import argparse
 import difflib
+import shutil
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 
-def normalize(text: str) -> str:
-    # Ignore differences in spaces and line endings, but preserve token order.
-    return " ".join(text.split())
-
-
 def main() -> int:
-    parser = argparse.ArgumentParser(
-        description="Compare a program's output with expected .out files."
-    )
-    parser.add_argument("program", help="Path to the compiled executable")
-    parser.add_argument(
-        "--data",
-        default=Path(__file__).parent / "data",
-        type=Path,
-        help="Directory containing matching .in and .out files",
-    )
+    parser = argparse.ArgumentParser()
+    parser.add_argument("program", help="Compiled test solution")
+    parser.add_argument("--data", type=Path, required=True)
+    parser.add_argument("--timeout", type=float, default=1.0,
+                        help="Time limit for each test case, in seconds")
     args = parser.parse_args()
 
     executable = Path(args.program).resolve()
@@ -31,61 +23,68 @@ def main() -> int:
         print(f"[ERROR] executable not found: {executable}", file=sys.stderr)
         return 2
 
-    input_files = sorted(args.data.rglob("*.in"))
-    if not input_files:
-        print(f"[ERROR] no .in files found in: {args.data}", file=sys.stderr)
+    cases = sorted(args.data.glob("*.in"))
+    if not cases:
+        print(f"[ERROR] no .in files in {args.data}", file=sys.stderr)
         return 2
 
-    failed = 0
-    for input_file in input_files:
-        output_file = input_file.with_suffix(".out")
-        if not output_file.is_file():
-            print(f"[ERROR] missing answer file: {output_file}")
+    passed = failed = 0
+    for input_file in cases:
+        case = input_file.stem
+        answer_file = input_file.with_suffix(".ans")
+        if not answer_file.is_file():
+            print(f"[ERROR] {case}: missing {answer_file.name}")
             failed += 1
             continue
 
-        try:
-            result = subprocess.run(
-                [str(executable)],
-                input=input_file.read_text(encoding="utf-8"),
-                text=True,
-                capture_output=True,
-                timeout=5,
-                check=False,
-            )
-        except subprocess.TimeoutExpired:
-            print(f"[TLE] {input_file.relative_to(args.data)}")
-            failed += 1
-            continue
+        with tempfile.TemporaryDirectory(prefix=f"cpcl-{case}-") as tmp:
+            work = Path(tmp)
+            shutil.copyfile(input_file, work / input_file.name)
+            shutil.copyfile(answer_file, work / answer_file.name)
+            try:
+                proc = subprocess.run(
+                    [str(executable), case],
+                    cwd=work,
+                    stdout=subprocess.PIPE,
+                    stderr=subprocess.PIPE,
+                    text=True,
+                    timeout=args.timeout,
+                    check=False,
+                )
+            except subprocess.TimeoutExpired:
+                print(f"[TLE] {case}: exceeded {args.timeout:.2f}s")
+                failed += 1
+                continue
 
-        if result.returncode != 0:
-            print(
-                f"[RUNTIME ERROR] {input_file.relative_to(args.data)} "
-                f"(exit code {result.returncode})"
-            )
-            if result.stderr:
-                print(result.stderr, end="" if result.stderr.endswith("\n") else "\n")
-            failed += 1
-            continue
+            if proc.returncode != 0:
+                print(f"[RUNTIME ERROR] {case}: exit code {proc.returncode}")
+                if proc.stderr:
+                    print(proc.stderr, end="" if proc.stderr.endswith("\n") else "\n")
+                failed += 1
+                continue
 
-        expected = output_file.read_text(encoding="utf-8")
-        if normalize(result.stdout) == normalize(expected):
-            print(f"[PASS] {input_file.relative_to(args.data)}")
-        else:
-            print(f"[FAIL] {input_file.relative_to(args.data)}")
-            diff = difflib.unified_diff(
-                expected.splitlines(),
-                result.stdout.splitlines(),
-                fromfile="expected",
-                tofile="actual",
-                lineterm="",
-            )
-            print("\n".join(diff))
-            failed += 1
+            actual_file = work / f"{case}.out"
+            if not actual_file.is_file():
+                print(f"[ERROR] {case}: program did not create {case}.out")
+                failed += 1
+                continue
 
-    passed = len(input_files) - failed
-    print(f"\nResult: {passed}/{len(input_files)} tests passed.")
-    return 1 if failed else 0
+            expected = answer_file.read_text(encoding="utf-8").split()
+            actual = actual_file.read_text(encoding="utf-8").split()
+            if actual == expected:
+                print(f"[PASS] {case}")
+                passed += 1
+            else:
+                print(f"[WRONG ANSWER] {case}")
+                diff = difflib.unified_diff(
+                    expected, actual, fromfile=f"{case}.ans",
+                    tofile=f"{case}.out", lineterm=""
+                )
+                print("\n".join(diff))
+                failed += 1
+
+    print(f"\nSummary: {passed} passed, {failed} failed, {len(cases)} total.")
+    return 0 if failed == 0 else 1
 
 
 if __name__ == "__main__":

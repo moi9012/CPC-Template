@@ -16,20 +16,21 @@ if(CPCL_BUILD_TESTS)
     enable_testing()
     find_package(Python3 COMPONENTS Interpreter REQUIRED)
 
-    # Assertion-based unit tests.
     add_executable(cpcl_dsu_test tests/dsu_test.cpp)
     target_link_libraries(cpcl_dsu_test PRIVATE CPCL::CPCL)
     add_test(NAME cpcl_dsu_unit_test COMMAND cpcl_dsu_test)
 
-    # Input/output tests against checked-in test data.
-    add_executable(cpcl_dsu_runner tests/dsu_runner.cpp)
-    target_link_libraries(cpcl_dsu_runner PRIVATE CPCL::CPCL)
+    # CSES 1676-style DSU problem with file-based test cases.
+    add_executable(cpcl_dsu_problem tests/dsu_runner.cpp)
+    target_link_libraries(cpcl_dsu_problem PRIVATE CPCL::CPCL)
+    target_compile_definitions(cpcl_dsu_problem PRIVATE CPCL_FILE_IO)
     add_test(
-        NAME cpcl_dsu_io_test
+        NAME cpcl_dsu_problem_tests
         COMMAND ${Python3_EXECUTABLE}
                 ${CMAKE_CURRENT_SOURCE_DIR}/tests/compare.py
-                $<TARGET_FILE:cpcl_dsu_runner>
-                --data ${CMAKE_CURRENT_SOURCE_DIR}/tests/data
+                $<TARGET_FILE:cpcl_dsu_problem>
+                --data ${CMAKE_CURRENT_SOURCE_DIR}/tests/data/dsu-problem
+                --timeout 2
     )
 endif()
 

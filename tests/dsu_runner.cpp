@@ -1,34 +1,30 @@
+#include <cstdio>
 #include <iostream>
+#include <string>
 #include <CPCL/DS/DSU.hpp>
 
-int main() {
+int main(int argc, char** argv) {
+#ifdef CPCL_FILE_IO
+  if (argc != 2) return 2;
+  const std::string name = argv[1];
+  if (std::freopen((name + ".in").c_str(), "r", stdin) == nullptr) return 2;
+  if (std::freopen((name + ".out").c_str(), "w", stdout) == nullptr) return 2;
+#endif
+
   std::ios::sync_with_stdio(false);
   std::cin.tie(nullptr);
 
-  int n, q;
-  if (!(std::cin >> n >> q)) return 0;
+  int n, m;
+  if (!(std::cin >> n >> m)) return 0;
 
   CPCL::DSU dsu(n);
-  while (q--) {
-    char op;
-    std::cin >> op;
-
-    if (op == 'U') {
-      int u, v;
-      std::cin >> u >> v;
-      std::cout << (dsu.unite(u, v) ? 1 : 0) << '\n';
-    } else if (op == 'C') {
-      int u, v;
-      std::cin >> u >> v;
-      std::cout << (dsu.connected(u, v) ? 1 : 0) << '\n';
-    } else if (op == 'S') {
-      int u;
-      std::cin >> u;
-      std::cout << dsu.size(u) << '\n';
-    } else if (op == 'N') {
-      std::cout << dsu.count() << '\n';
-    } else {
-      return 1;
-    }
+  int largest = n ? 1 : 0;
+  while (m--) {
+    int u, v;
+    std::cin >> u >> v;
+    --u;
+    --v;
+    if (dsu.unite(u, v)) largest = std::max(largest, dsu.size(u));
+    std::cout << dsu.count() << ' ' << largest << '\n';
   }
 }
