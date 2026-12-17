@@ -11,6 +11,24 @@ option(CPCL_BUILD_TESTS "Build CPCL tests" ON)
 if(CPCL_BUILD_TESTS)
     enable_testing()
     find_package(Python3 COMPONENTS Interpreter REQUIRED)
+    add_executable(cpcl_prime_sieve_test tests/prime_sieve_test.cpp)
+    target_link_libraries(cpcl_prime_sieve_test PRIVATE CPCL::CPCL)
+    add_test(NAME cpcl_prime_sieve_unit_test COMMAND cpcl_prime_sieve_test)
+    add_executable(cpcl_prime_sieve_problem tests/prime_sieve_runner.cpp)
+    target_link_libraries(cpcl_prime_sieve_problem PRIVATE CPCL::CPCL)
+    target_compile_definitions(cpcl_prime_sieve_problem PRIVATE CPCL_FILE_IO)
+    add_test(NAME cpcl_prime_sieve_problem_tests
+        COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/tests/compare.py
+                $<TARGET_FILE:cpcl_prime_sieve_problem>
+                --data ${CMAKE_CURRENT_SOURCE_DIR}/tests/data/prime-sieve-problem --timeout 2)
+    add_executable(cpcl_prime_sieve_submission_oj submissions/linear-sieve.cpp)
+    add_executable(cpcl_prime_sieve_submission submissions/linear-sieve.cpp)
+    target_compile_definitions(cpcl_prime_sieve_submission PRIVATE CPCL_FILE_IO)
+    add_test(NAME cpcl_prime_sieve_submission_tests
+        COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/tests/compare.py
+                $<TARGET_FILE:cpcl_prime_sieve_submission>
+                --data ${CMAKE_CURRENT_SOURCE_DIR}/tests/data/prime-sieve-problem --timeout 2)
+
     add_executable(cpcl_dsu_test tests/dsu_test.cpp)
     target_link_libraries(cpcl_dsu_test PRIVATE CPCL::CPCL)
     add_test(NAME cpcl_dsu_unit_test COMMAND cpcl_dsu_test)
