@@ -19,7 +19,8 @@ Data-structure suites use a 2-second per-case timeout. Mature suites target 20â€
 | Euler Tour | [CSES 1137 â€” Subtree Queries](https://cses.fi/problemset/task/1137/) (multi-case fixture adaptation) | 25 trees, 7,000 operations | 5 designed / 20 deterministic random | 2 s |
 | Heavy-Light Decomposition | Path Add / Path Sum / Subtree Add / Subtree Sum | 25 trees, 7,550 operations | 5 designed / 20 deterministic random | 2 s |
 | Dinic | Maximum Flow / Minimum Cut (directed and undirected edges) | 104 graphs | 4 designed / 100 deterministic random | 2 s |
-| MCMF | Minimum-Cost Maximum Flow / Maximum Gain | 103 networks | 3 designed / 100 deterministic random | 2 s |\n| MCMF | Minimum-Cost Maximum Flow / Maximum Gain | 103 networks | 3 designed / 100 deterministic random | 2 s |
+| MCMF | Minimum-Cost Maximum Flow / Maximum Gain | 103 networks | 3 designed / 100 deterministic random | 2 s |
+| Tarjan / TwoSAT | SCC / 2-SAT feasibility | 104 formulas | 4 designed / 100 deterministic random | 2 s |
 
 Sparse Table fixtures can be regenerated with `python3 tests/generate_sparse_table.py`. Expected answers are computed by direct scanning.
 
@@ -37,4 +38,6 @@ Heavy-Light Decomposition fixtures can be regenerated with `python3 tests/genera
 
 Dinic fixtures can be regenerated with `python3 tests/generate_dinic.py`. Expected maximum flows are computed by exhaustive minimum-cut enumeration on small graphs.
 
-MCMF fixtures can be regenerated with `python3 tests/generate_mcmf.py`. Expected flow and cost results are computed by exhaustive enumeration of feasible edge flows on small directed acyclic networks.\n\nMCMF fixtures can be regenerated with `python3 tests/generate_mcmf.py`. Expected flow and cost results are computed by exhaustive enumeration of feasible edge flows on small directed acyclic networks.
+MCMF fixtures can be regenerated with `python3 tests/generate_mcmf.py`. Expected flow and cost results are computed by exhaustive enumeration of feasible edge flows on small directed acyclic networks.
+
+Tarjan / TwoSAT fixtures can be regenerated with `python3 tests/generate_tarjan.py`. Expected satisfiability is computed by exhaustive Boolean assignments. The standalone TwoSAT submission is validated with a checker that accepts any satisfying assignment.
