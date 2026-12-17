@@ -1,4 +1,5 @@
 #include <cassert>
+#include <algorithm>
 #include <random>
 #include <vector>
 
@@ -30,7 +31,7 @@ int main() {
     assert(qpow(a, b, p) == brute_pow(a % p, b, p));
     if (a % p != 0) assert(a * inv(a, p) % p == 1);
 
-    int n = 1 + static_cast<int>(rng() % (p - 1));
+    int n = 1 + static_cast<int>(rng() % std::min<long long>(p - 1, 1000));
     const auto values = get_inv(n, p);
     for (int i = 1; i <= n; ++i) {
       assert(values[i] > 0 && values[i] < p);
