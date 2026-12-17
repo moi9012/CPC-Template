@@ -54,7 +54,9 @@ int main() {
   undirected.add_undirected_edge(0, 1, 5);
   undirected.add_undirected_edge(1, 2, 3);
   undirected.add_undirected_edge(0, 2, 4);
+  int undirected_edge = static_cast<int>(undirected.G[0].size());
   assert(undirected.max_flow(0, 2) == 7);
+  assert(undirected.get_edge_flow(0, undirected_edge) == 3);
 
   // Edge-flow query also works before the edge is fully saturated.
   CPCL::Dinic edge_flow(3);
