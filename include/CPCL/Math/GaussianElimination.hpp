@@ -7,6 +7,8 @@
 namespace CPCL {
 namespace Gaussian {
 
+using std::fabs;
+using std::swap;
 using ll = long long;
 
 // 高斯消元竞赛模板
