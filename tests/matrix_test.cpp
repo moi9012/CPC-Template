@@ -27,6 +27,9 @@ int main() {
   B.mat = {{2, 1}, {0, 3}, {4, 2}};
   assert(equal(mul(A, B, 1000000007), brute_mul(A, B, 1000000007)));
 
+  Matrix mod_one_identity = mat_pow(Matrix(2, 2), 0, 1);
+  assert((mod_one_identity.mat == std::vector<std::vector<long long>>{{0, 0}, {0, 0}}));
+
   Matrix F(2, 2);
   F.mat = {{1, 1}, {1, 0}};
   Matrix F0 = mat_pow(F, 0, 1000000007);
