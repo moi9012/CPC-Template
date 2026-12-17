@@ -14,7 +14,7 @@ Data-structure suites use a 2-second per-case timeout. Mature suites target 20�
 | Lazy Segment Tree | Range Add / Range Sum | 25 embedded scenarios | Designed + deterministic random | 2 s |
 | Sparse Table | Static Range Minimum and Maximum Queries | 25 embedded scenarios, 7,000 queries | Designed + deterministic random | 2 s |
 | Dijkstra | [CSES 1671 — Shortest Routes I](https://cses.fi/problemset/task/1671/) | 25 graphs, 6,662 edges | 5 designed / 20 deterministic random | 2 s |
-| LCA | [CSES 1688 — Company Queries II](https://cses.fi/problemset/task/1688/) | 25 trees, 7,201 queries | 5 designed / 20 deterministic random | 2 s |
+| LCA | [CSES 1688 — Company Queries II](https://cses.fi/problemset/task/1688/) (multi-case fixture adaptation) | 25 trees, 7,201 queries | 5 designed / 20 deterministic random | 2 s |
 
 Sparse Table fixtures can be regenerated with `python3 tests/generate_sparse_table.py`. Expected answers are computed by direct scanning.
 
