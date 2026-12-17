@@ -15,7 +15,7 @@ A reusable, header-only **C++17 Competitive Programming Library** and algorithm 
 - Current data structures: DSU, Fenwick Tree (BIT), Segment Tree, Sparse Table, and Lazy Segment Tree.
 - Current graph algorithms: Dijkstra, Dinic maximum flow, MCMF, Tarjan SCC, and TwoSAT.
 - Current tree algorithms: LCA, Tree Diameter, Euler Tour, and Heavy-Light Decomposition.
-- Current mathematics algorithms: Linear Sieve.
+- Current mathematics algorithms: Linear Sieve, Euler's Totient Function, and Mobius Function.
 - `submissions/` contains standalone OJ-ready source files with no CPCL installation dependency.
 
 ## Repository Structure
