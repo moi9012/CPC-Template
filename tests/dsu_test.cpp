@@ -1,9 +1,9 @@
 #include <cassert>
-#include <CPC/DS/DSU.hpp>
-#include <CPC/DS/DSU.hpp>
+#include <CPL/DS/DSU.hpp>
+#include <CPL/DS/DSU.hpp>
 
 int main() {
-  CPC::DSU dsu(5);
+  CPL::DSU dsu(5);
   assert(dsu.count() == 5);
   assert(dsu.unite(0, 1));
   assert(dsu.unite(1, 2));
@@ -12,13 +12,13 @@ int main() {
   assert(dsu.size(1) == 3);
   assert(dsu.count() == 3);
 
-  CPC::WeightedDSU weighted(3);
+  CPL::WeightedDSU weighted(3);
   assert(weighted.unite(0, 1, 7));
   assert(weighted.unite(1, 2, -2));
   assert(weighted.difference(0, 2) == 5);
   assert(weighted.connected(0, 2));
 
-  CPC::RollbackDSU rollback(4);
+  CPL::RollbackDSU rollback(4);
   int snap = rollback.snapshot();
   rollback.unite(0, 1);
   rollback.unite(1, 2);
