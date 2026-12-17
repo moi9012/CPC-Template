@@ -1,18 +1,36 @@
 #include <cassert>
-#include <climits>
-#include <functional>
 #include <vector>
+
+#define main cpcl_segment_tree_template_main
 #include <CPCL/DS/SegmentTree.hpp>
-int main(){
- CPCL::SegmentTree<long long> empty(0); assert(empty.query(0,0)==LLONG_MAX);
- std::vector<long long>a{5,2,7,1,9}; CPCL::SegmentTree<long long> st(a);
- assert(st.query(0,5)==1 && st.query(1,4)==1 && st.query(2,2)==LLONG_MAX);
- assert(st.get(3)==1); st.set(3,8); assert(st.query(0,5)==2 && st.query(3,5)==8);
- st.set(1,12); assert(st.query(0,3)==5);
- std::vector<long long>b{-8,-3,-10,4}; CPCL::SegmentTree<long long> neg(b);
- assert(neg.query(0,4)==-10); neg.set(2,LLONG_MAX-1); assert(neg.query(0,4)==-8);
- using Op=std::function<long long(const long long&,const long long&)>;
- CPCL::SegmentTree<long long,Op> sum(std::vector<long long>{1,2,3,4},0,
- [](const long long&x,const long long&y){return x+y;});
- assert(sum.query(0,4)==10 && sum.query(1,3)==5); sum.set(0,10); assert(sum.query(0,2)==12);
+#undef main
+
+int main() {
+  std::vector<ll> a{1, 2, 3, 4};
+  st.build(1, 0, 3, a);
+
+  assert(st.query_sum(1, 0, 3) == 10);
+  assert(st.query_sum(1, 1, 2) == 5);
+  assert(st.query_max(1, 0, 3) == 4);
+  assert(st.query_max(1, 1, 2) == 3);
+
+  st.update(1, 1, 2, 2, 1);
+  assert(st.query_sum(1, 0, 3) == 17);
+  assert(st.query_max(1, 0, 3) == 7);
+  assert(st.find_first(1, 0, 3, 6) == 2);
+  assert(st.find_first(1, 3, 3, 7) == -1);
+
+  st.update(1, 0, 3, 1, 2);
+  assert(st.query_sum(1, 1, 3) == 22);
+  assert(st.query_max(1, 1, 3) == 9);
+  assert(st.find_first(1, 2, 3, 8) == 2);
+
+  // find_prefix should return the first index whose prefix sum in [ql, qr]
+  // reaches V. This case checks that the right subtree receives the
+  // remaining threshold after the left subtree has been considered.
+  std::vector<ll> b{2, 3, 4, 5};
+  st.build(1, 0, 3, b);
+  assert(st.find_prefix(1, 0, 3, 4) == 1);
+
+  return 0;
 }
