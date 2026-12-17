@@ -20,9 +20,29 @@ if(CPC_BUILD_TESTS)
 endif()
 
 include(GNUInstallDirs)
+include(CMakePackageConfigHelpers)
+
+set(CPC_CMAKE_INSTALL_DIR ${CMAKE_INSTALL_LIBDIR}/cmake/CPCTemplate)
+
+configure_package_config_file(
+    cmake/CPCTemplateConfig.cmake.in
+    ${CMAKE_CURRENT_BINARY_DIR}/CPCTemplateConfig.cmake
+    INSTALL_DESTINATION ${CPC_CMAKE_INSTALL_DIR}
+)
+write_basic_package_version_file(
+    ${CMAKE_CURRENT_BINARY_DIR}/CPCTemplateConfigVersion.cmake
+    VERSION ${PROJECT_VERSION}
+    COMPATIBILITY SameMajorVersion
+)
+
 install(DIRECTORY include/ DESTINATION ${CMAKE_INSTALL_INCLUDEDIR})
 install(TARGETS CPC-Template EXPORT CPCTemplateTargets)
 install(EXPORT CPCTemplateTargets
     NAMESPACE CPC::
-    DESTINATION ${CMAKE_INSTALL_LIBDIR}/cmake/CPCTemplate
+    DESTINATION ${CPC_CMAKE_INSTALL_DIR}
+)
+install(FILES
+    ${CMAKE_CURRENT_BINARY_DIR}/CPCTemplateConfig.cmake
+    ${CMAKE_CURRENT_BINARY_DIR}/CPCTemplateConfigVersion.cmake
+    DESTINATION ${CPC_CMAKE_INSTALL_DIR}
 )
