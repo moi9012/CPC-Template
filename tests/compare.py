@@ -18,9 +18,9 @@ def tokens_equal(expected: list[str], actual: list[str], float_tolerance: float 
     for lhs, rhs in zip(expected, actual):
         if lhs == rhs:
             continue
-        # Only opt-in tests compare decimal/scientific tokens as floating point.
-        # Integer/status tokens remain exact, even when tolerance is enabled.
-        if float_tolerance is not None and any(ch in lhs + rhs for ch in ".eE"):
+        # The answer token determines its type: decimal/scientific answers are
+        # floats; integer answers (including status codes) must match exactly.
+        if float_tolerance is not None and any(ch in lhs for ch in ".eE"):
             try:
                 x, y = float(lhs), float(rhs)
             except ValueError:
