@@ -344,6 +344,30 @@ if(CPCL_BUILD_TESTS)
         COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/tests/compare.py
                 $<TARGET_FILE:cpcl_gaussian_elimination_other_std>
                 --data ${CMAKE_CURRENT_SOURCE_DIR}/tests/data/gaussian-elimination-std --timeout 2 --float-tolerance 1e-6)
+    add_test(NAME cpcl_gaussian_elimination_xor_problem_tests
+        COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/tests/compare.py
+                $<TARGET_FILE:cpcl_gaussian_elimination_problem>
+                --data ${CMAKE_CURRENT_SOURCE_DIR}/tests/data/gaussian-xor-problem --timeout 2)
+    add_test(NAME cpcl_gaussian_elimination_xor_submission_tests
+        COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/tests/compare.py
+                $<TARGET_FILE:cpcl_gaussian_elimination_submission>
+                --data ${CMAKE_CURRENT_SOURCE_DIR}/tests/data/gaussian-xor-problem --timeout 2)
+    add_test(NAME cpcl_gaussian_elimination_determinant_problem_tests
+        COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/tests/compare.py
+                $<TARGET_FILE:cpcl_gaussian_elimination_problem>
+                --data ${CMAKE_CURRENT_SOURCE_DIR}/tests/data/gaussian-determinant-problem --timeout 2 --float-tolerance 1e-6)
+    add_test(NAME cpcl_gaussian_elimination_determinant_submission_tests
+        COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/tests/compare.py
+                $<TARGET_FILE:cpcl_gaussian_elimination_submission>
+                --data ${CMAKE_CURRENT_SOURCE_DIR}/tests/data/gaussian-determinant-problem --timeout 2 --float-tolerance 1e-6)
+    add_test(NAME cpcl_gaussian_elimination_modular_problem_tests
+        COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/tests/compare.py
+                $<TARGET_FILE:cpcl_gaussian_elimination_problem>
+                --data ${CMAKE_CURRENT_SOURCE_DIR}/tests/data/gaussian-modular-problem --timeout 2)
+    add_test(NAME cpcl_gaussian_elimination_modular_submission_tests
+        COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/tests/compare.py
+                $<TARGET_FILE:cpcl_gaussian_elimination_submission>
+                --data ${CMAKE_CURRENT_SOURCE_DIR}/tests/data/gaussian-modular-problem --timeout 2)
 endif()
 include(GNUInstallDirs)
 include(CMakePackageConfigHelpers)
