@@ -14,19 +14,23 @@ int main(int argc, char** argv) {
   std::ios::sync_with_stdio(false);
   std::cin.tie(nullptr);
 
-  int n, q;
-  if (!(std::cin >> n >> q)) return 0;
-  CPCL::LCA lca(n);
-  for (int v = 1; v < n; ++v) {
-    int p;
-    std::cin >> p;
-    lca.add_edge(p - 1, v);
-  }
-  lca.build(0);
+  int tests;
+  if (!(std::cin >> tests)) return 0;
+  while (tests--) {
+    int n, q;
+    std::cin >> n >> q;
+    CPCL::LCA lca(n);
+    for (int v = 1; v < n; ++v) {
+      int p;
+      std::cin >> p;
+      lca.add_edge(p - 1, v);
+    }
+    lca.build(0);
 
-  while (q--) {
-    int u, v;
-    std::cin >> u >> v;
-    std::cout << lca.query(u - 1, v - 1) + 1 << '\n';
+    while (q--) {
+      int u, v;
+      std::cin >> u >> v;
+      std::cout << lca.query(u - 1, v - 1) + 1 << '\n';
+    }
   }
 }
