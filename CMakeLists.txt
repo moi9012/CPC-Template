@@ -29,6 +29,24 @@ if(CPCL_BUILD_TESTS)
                 $<TARGET_FILE:cpcl_prime_sieve_submission>
                 --data ${CMAKE_CURRENT_SOURCE_DIR}/tests/data/prime-sieve-problem --timeout 2)
 
+    add_executable(cpcl_phi_mobius_test tests/phi_mobius_test.cpp)
+    target_link_libraries(cpcl_phi_mobius_test PRIVATE CPCL::CPCL)
+    add_test(NAME cpcl_phi_mobius_unit_test COMMAND cpcl_phi_mobius_test)
+    add_executable(cpcl_phi_mobius_problem tests/phi_mobius_runner.cpp)
+    target_link_libraries(cpcl_phi_mobius_problem PRIVATE CPCL::CPCL)
+    target_compile_definitions(cpcl_phi_mobius_problem PRIVATE CPCL_FILE_IO)
+    add_test(NAME cpcl_phi_mobius_problem_tests
+        COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/tests/compare.py
+                $<TARGET_FILE:cpcl_phi_mobius_problem>
+                --data ${CMAKE_CURRENT_SOURCE_DIR}/tests/data/phi-mobius-problem --timeout 2)
+    add_executable(cpcl_phi_mobius_submission_oj submissions/phi-mobius-sieve.cpp)
+    add_executable(cpcl_phi_mobius_submission submissions/phi-mobius-sieve.cpp)
+    target_compile_definitions(cpcl_phi_mobius_submission PRIVATE CPCL_FILE_IO)
+    add_test(NAME cpcl_phi_mobius_submission_tests
+        COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/tests/compare.py
+                $<TARGET_FILE:cpcl_phi_mobius_submission>
+                --data ${CMAKE_CURRENT_SOURCE_DIR}/tests/data/phi-mobius-problem --timeout 2)
+
     add_executable(cpcl_dsu_test tests/dsu_test.cpp)
     target_link_libraries(cpcl_dsu_test PRIVATE CPCL::CPCL)
     add_test(NAME cpcl_dsu_unit_test COMMAND cpcl_dsu_test)
