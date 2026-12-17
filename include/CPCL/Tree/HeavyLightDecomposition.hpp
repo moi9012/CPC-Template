@@ -1,11 +1,8 @@
 #pragma once
 
 #include <cassert>
-#include <memory>
 #include <utility>
 #include <vector>
-
-#include <CPCL/DS/LazySegmentTree.hpp>
 
 namespace CPCL {
 
@@ -16,7 +13,8 @@ class HeavyLightDecomposition {
  public:
   explicit HeavyLightDecomposition(int n)
       : graph_(n), fa_(n, -1), dep_(n, 0), sz_(n, 0), son_(n, -1),
-        top_(n, -1), dfn_(n, -1), rnk_(n, -1), tim_(0), built_(false) {
+        top_(n, -1), dfn_(n, -1), rnk_(n, -1), tim_(0), built_(false),
+        seg_(4 * n, 0), tag_(4 * n, 0) {
     assert(n > 0);
   }
 
@@ -42,7 +40,7 @@ class HeavyLightDecomposition {
 
     std::vector<long long> base(size());
     for (int u = 0; u < size(); ++u) base[dfn_[u]] = values[u];
-    seg_.reset(new LazySegmentTree(base));
+    build(1, 1, size(), base);
     built_ = true;
   }
 
@@ -64,11 +62,11 @@ class HeavyLightDecomposition {
     check_vertex(v);
     while (top_[u] != top_[v]) {
       if (dep_[top_[u]] < dep_[top_[v]]) std::swap(u, v);
-      seg_->range_add(dfn_[top_[u]], dfn_[u] + 1, val);
+      update(1, 1, size(), dfn_[top_[u]] + 1, dfn_[u] + 1, val);
       u = fa_[top_[u]];
     }
     if (dep_[u] > dep_[v]) std::swap(u, v);
-    seg_->range_add(dfn_[u], dfn_[v] + 1, val);
+    update(1, 1, size(), dfn_[u] + 1, dfn_[v] + 1, val);
   }
 
   // Return the sum of vertex values on the path from u to v.
@@ -78,24 +76,24 @@ class HeavyLightDecomposition {
     long long res = 0;
     while (top_[u] != top_[v]) {
       if (dep_[top_[u]] < dep_[top_[v]]) std::swap(u, v);
-      res += seg_->range_sum(dfn_[top_[u]], dfn_[u] + 1);
+      res += query(1, 1, size(), dfn_[top_[u]] + 1, dfn_[u] + 1);
       u = fa_[top_[u]];
     }
     if (dep_[u] > dep_[v]) std::swap(u, v);
-    res += seg_->range_sum(dfn_[u], dfn_[v] + 1);
+    res += query(1, 1, size(), dfn_[u] + 1, dfn_[v] + 1);
     return res;
   }
 
   // Add val to every vertex in the subtree rooted at u.
   void subtree_update(int u, long long val) {
     check_vertex(u);
-    seg_->range_add(dfn_[u], dfn_[u] + sz_[u], val);
+    update(1, 1, size(), dfn_[u] + 1, dfn_[u] + sz_[u], val);
   }
 
   // Return the sum of vertex values in the subtree rooted at u.
   long long subtree_query(int u) {
     check_vertex(u);
-    return seg_->range_sum(dfn_[u], dfn_[u] + sz_[u]);
+    return query(1, 1, size(), dfn_[u] + 1, dfn_[u] + sz_[u]);
   }
 
  private:
@@ -108,6 +106,55 @@ class HeavyLightDecomposition {
   void check_vertex(int u) const {
     check_built();
     check_index(u);
+  }
+
+  // Segment tree: copied from 02-Tree/tree_chain.cpp.
+  void push_up(int p) { seg_[p] = seg_[p << 1] + seg_[p << 1 | 1]; }
+
+  void build(int p, int l, int r, const std::vector<long long>& base) {
+    if (l == r) {
+      seg_[p] = base[l - 1];
+      return;
+    }
+    int mid = (l + r) >> 1;
+    build(p << 1, l, mid, base);
+    build(p << 1 | 1, mid + 1, r, base);
+    push_up(p);
+  }
+
+  void add_tag(int p, int l, int r, long long v) {
+    seg_[p] += v * (r - l + 1);
+    tag_[p] += v;
+  }
+
+  void push_down(int p, int l, int r) {
+    if (!tag_[p]) return;
+    int mid = (l + r) >> 1;
+    add_tag(p << 1, l, mid, tag_[p]);
+    add_tag(p << 1 | 1, mid + 1, r, tag_[p]);
+    tag_[p] = 0;
+  }
+
+  void update(int p, int l, int r, int ql, int qr, long long v) {
+    if (ql <= l && r <= qr) {
+      add_tag(p, l, r, v);
+      return;
+    }
+    push_down(p, l, r);
+    int mid = (l + r) >> 1;
+    if (ql <= mid) update(p << 1, l, mid, ql, qr, v);
+    if (qr > mid) update(p << 1 | 1, mid + 1, r, ql, qr, v);
+    push_up(p);
+  }
+
+  long long query(int p, int l, int r, int ql, int qr) {
+    if (ql <= l && r <= qr) return seg_[p];
+    push_down(p, l, r);
+    int mid = (l + r) >> 1;
+    long long res = 0;
+    if (ql <= mid) res += query(p << 1, l, mid, ql, qr);
+    if (qr > mid) res += query(p << 1 | 1, mid + 1, r, ql, qr);
+    return res;
   }
 
   // First tree traversal: fa, dep, sz and son.
@@ -181,7 +228,7 @@ class HeavyLightDecomposition {
   std::vector<int> top_, dfn_, rnk_, order_;
   int tim_;
   bool built_;
-  std::unique_ptr<LazySegmentTree> seg_;
+  std::vector<long long> seg_, tag_;
 };
 
 }  // namespace CPCL
