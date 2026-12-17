@@ -86,6 +86,24 @@ if(CPCL_BUILD_TESTS)
         COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/tests/compare.py
                 $<TARGET_FILE:cpcl_sparse_table_submission>
                 --data ${CMAKE_CURRENT_SOURCE_DIR}/tests/data/sparse-table-problem --timeout 2)
+    add_executable(cpcl_dinic_test tests/dinic_test.cpp)
+    target_link_libraries(cpcl_dinic_test PRIVATE CPCL::CPCL)
+    add_test(NAME cpcl_dinic_unit_test COMMAND cpcl_dinic_test)
+    add_executable(cpcl_dinic_problem tests/dinic_runner.cpp)
+    target_link_libraries(cpcl_dinic_problem PRIVATE CPCL::CPCL)
+    target_compile_definitions(cpcl_dinic_problem PRIVATE CPCL_FILE_IO)
+    add_test(NAME cpcl_dinic_problem_tests
+        COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/tests/compare.py
+                $<TARGET_FILE:cpcl_dinic_problem>
+                --data ${CMAKE_CURRENT_SOURCE_DIR}/tests/data/dinic-problem --timeout 2)
+    add_executable(cpcl_dinic_submission_oj submissions/dinic-maximum-flow.cpp)
+    add_executable(cpcl_dinic_submission submissions/dinic-maximum-flow.cpp)
+    target_compile_definitions(cpcl_dinic_submission PRIVATE CPCL_FILE_IO)
+    add_test(NAME cpcl_dinic_submission_tests
+        COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/tests/compare.py
+                $<TARGET_FILE:cpcl_dinic_submission>
+                --data ${CMAKE_CURRENT_SOURCE_DIR}/tests/data/dinic-problem --timeout 2)
+
     add_executable(cpcl_dijkstra_test tests/dijkstra_test.cpp)
     target_link_libraries(cpcl_dijkstra_test PRIVATE CPCL::CPCL)
     add_test(NAME cpcl_dijkstra_unit_test COMMAND cpcl_dijkstra_test)
