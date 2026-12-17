@@ -18,6 +18,12 @@ int main() {
   assert(weighted.difference(0, 2) == 5);
   assert(weighted.connected(0, 2));
 
+  // Values beyond 32-bit range guard against accidental int arithmetic.
+  CPCL::WeightedDSU weighted64(3);
+  assert(weighted64.unite(0, 1, 3000000000LL));
+  assert(weighted64.unite(1, 2, 4000000000LL));
+  assert(weighted64.difference(0, 2) == 7000000000LL);
+
   CPCL::RollbackDSU rollback(4);
   int snap = rollback.snapshot();
   rollback.unite(0, 1);
