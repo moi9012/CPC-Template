@@ -35,17 +35,17 @@ int main(int argc, char** argv) {
     } else if (T == 1) {
       int l, r;
       cin >> l >> r;
-      cout << st.query_sum(1, l, r - 1) << '\\n';
+      cout << st.query_sum(1, l, r - 1) << '\n';
     } else if (T == 2) {
       int l, r;
       cin >> l >> r;
-      cout << st.query_max(1, l, r - 1) << '\\n';
+      cout << st.query_max(1, l, r - 1) << '\n';
     } else {
       int l;
       ll V;
       cin >> l >> V;
       int ans = st.find_first(1, l, N - 1, V);
-      cout << (ans == -1 ? N : ans) << '\\n';
+      cout << (ans == -1 ? N : ans) << '\n';
     }
   }
   return 0;
