@@ -3,6 +3,7 @@ project(CPC-Template VERSION 4.0.0 LANGUAGES CXX)
 
 add_library(CPC-Template INTERFACE)
 add_library(CPC::Template ALIAS CPC-Template)
+set_target_properties(CPC-Template PROPERTIES EXPORT_NAME Template)
 
 target_include_directories(CPC-Template INTERFACE
     $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
