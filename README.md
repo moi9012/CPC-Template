@@ -44,11 +44,44 @@ A reusable, header-only **C++17 Competitive Programming Library** and algorithm 
 Clone the repository:
 
 ```bash
-git clone git@github.com:moi9012/CPC-Template.git
+git clone https://github.com/moi9012/CPC-Template.git
 cd CPC-Template
 ```
 
-Browse the corresponding category and include the required header files in your solution.
+### Direct include
+
+Add the repository's `include/` directory to your compiler search path:
+
+```bash
+g++ -std=c++17 -O2 -I./include main.cpp -o main
+```
+
+Then include a module in your source file:
+
+```cpp
+#include <CPC/DS/DSU.hpp>
+
+int main() {
+    CPC::DSU dsu(10);
+    dsu.unite(0, 1);
+    return dsu.connected(0, 1) ? 0 : 1;
+}
+```
+
+### CMake subdirectory integration
+
+```cmake
+add_subdirectory(path/to/CPC-Template)
+target_link_libraries(your_target PRIVATE CPC::Template)
+```
+
+### Build and run tests
+
+```bash
+cmake -S . -B build -DCPC_BUILD_TESTS=ON
+cmake --build build --parallel
+ctest --test-dir build --output-on-failure
+```
 
 ## Download a Release Package
 
