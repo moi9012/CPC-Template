@@ -16,6 +16,7 @@ struct Dinic {
     int to;
     ll cap;
     int rev;  // 反向边在 G[to] 中的下标
+    ll initial_cap;
   };
 
   int n;
@@ -37,8 +38,8 @@ struct Dinic {
     assert(0 <= to && to < n);
     assert(from != to);
     assert(cap >= 0);
-    G[from].push_back({to, cap, (int)G[to].size()});
-    G[to].push_back({from, 0, (int)G[from].size() - 1});
+    G[from].push_back({to, cap, (int)G[to].size(), cap});
+    G[to].push_back({from, 0, (int)G[from].size() - 1, 0});
   }
 
   // 添加无向边（双向容量均为 cap）
@@ -47,8 +48,8 @@ struct Dinic {
     assert(0 <= v && v < n);
     assert(u != v);
     assert(cap >= 0);
-    G[u].push_back({v, cap, (int)G[v].size()});
-    G[v].push_back({u, cap, (int)G[u].size() - 1});
+    G[u].push_back({v, cap, (int)G[v].size(), cap});
+    G[v].push_back({u, cap, (int)G[u].size() - 1, cap});
   }
 
   // BFS 构建分层图
@@ -118,11 +119,13 @@ struct Dinic {
     dfs_min_cut(s);
   }
 
-  // 获取某条边的实际流量（建图时记录的 u 和 idx）
+  // 获取某条已添加边的实际流量（建图时记录的 u 和 idx；无向边按该方向返回有符号流量）
   ll get_edge_flow(int u, int idx) {
     assert(0 <= u && u < n);
     assert(0 <= idx && idx < (int)G[u].size());
-    return G[G[u][idx].to][G[u][idx].rev].cap;
+    const Edge& e = G[u][idx];
+    const Edge& rev = G[e.to][e.rev];
+    return rev.cap - rev.initial_cap;
   }
 
   // 打印最小割的具体割边（S -> T 的饱和边）
