@@ -13,7 +13,7 @@ A reusable, header-only **C++17 Competitive Programming Library** and algorithm 
 - Header-only C++17 library, namespace `CPCL`, public headers under `include/CPCL/`.
 - CMake target `CPCL::CPCL`; supports direct include, subdirectory integration, and installation.
 - Current data structures: DSU, Fenwick Tree (BIT), Segment Tree, Sparse Table, and Lazy Segment Tree.
-- Current graph algorithms: Dijkstra and Dinic maximum flow.
+- Current graph algorithms: Dijkstra, Dinic maximum flow, and MCMF.
 - Current tree algorithms: LCA, Tree Diameter, Euler Tour, and Heavy-Light Decomposition.
 - `submissions/` contains standalone OJ-ready source files with no CPCL installation dependency.
 
