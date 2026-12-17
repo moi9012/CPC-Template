@@ -3,3 +3,4 @@
 #include <CPCL/DS/BIT.hpp>
 #include <CPCL/DS/DSU.hpp>
 #include <CPCL/DS/SegmentTree.hpp>
+#include <CPCL/DS/SparseTable.hpp>
