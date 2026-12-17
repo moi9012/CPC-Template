@@ -22,13 +22,14 @@ int main(int argc, char** argv) {
   CPCL::BIT<long long> bit(a);
 
   while (q--) {
-    int type, x;\n    long long y;
+    int type, x;
+    long long y;
     std::cin >> type >> x >> y;
     if (type == 1) {
       bit.add(x, static_cast<long long>(y) - a[x - 1]);
       a[x - 1] = y;
     } else {
-      std::cout << bit.query(x, y) << '\\n';
+      std::cout << bit.query(x, y) << '\n';
     }
   }
 }
