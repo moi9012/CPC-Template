@@ -61,7 +61,6 @@ class LCA {
         up_[k][v] = up_[k - 1][up_[k - 1][v]];
       }
     }
-    root_ = root;
     built_ = true;
   }
 
@@ -115,7 +114,6 @@ class LCA {
   std::vector<std::vector<int>> graph_;
   std::vector<std::vector<int>> up_;
   std::vector<int> depth_;
-  int root_ = 0;
   bool built_;
 };
 
