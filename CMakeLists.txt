@@ -86,6 +86,23 @@ if(CPCL_BUILD_TESTS)
         COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/tests/compare.py
                 $<TARGET_FILE:cpcl_sparse_table_submission>
                 --data ${CMAKE_CURRENT_SOURCE_DIR}/tests/data/sparse-table-problem --timeout 2)
+    add_executable(cpcl_dijkstra_test tests/dijkstra_test.cpp)
+    target_link_libraries(cpcl_dijkstra_test PRIVATE CPCL::CPCL)
+    add_test(NAME cpcl_dijkstra_unit_test COMMAND cpcl_dijkstra_test)
+    add_executable(cpcl_dijkstra_problem tests/dijkstra_runner.cpp)
+    target_link_libraries(cpcl_dijkstra_problem PRIVATE CPCL::CPCL)
+    target_compile_definitions(cpcl_dijkstra_problem PRIVATE CPCL_FILE_IO)
+    add_test(NAME cpcl_dijkstra_problem_tests
+        COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/tests/compare.py
+                $<TARGET_FILE:cpcl_dijkstra_problem>
+                --data ${CMAKE_CURRENT_SOURCE_DIR}/tests/data/dijkstra-problem --timeout 2)
+    add_executable(cpcl_dijkstra_submission_oj submissions/dijkstra-shortest-routes.cpp)
+    add_executable(cpcl_dijkstra_submission submissions/dijkstra-shortest-routes.cpp)
+    target_compile_definitions(cpcl_dijkstra_submission PRIVATE CPCL_FILE_IO)
+    add_test(NAME cpcl_dijkstra_submission_tests
+        COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/tests/compare.py
+                $<TARGET_FILE:cpcl_dijkstra_submission>
+                --data ${CMAKE_CURRENT_SOURCE_DIR}/tests/data/dijkstra-problem --timeout 2)
 endif()
 include(GNUInstallDirs)
 include(CMakePackageConfigHelpers)
