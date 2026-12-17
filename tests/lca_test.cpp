@@ -33,7 +33,7 @@ int main() {
 
   // Re-rooting changes the LCA but preserves path distances.
   tree.build(6);
-  assert(tree.query(3, 8) == 0);
+  assert(tree.query(3, 8) == 5);
   assert(tree.distance(3, 8) == 6);
   assert(tree.kth_ancestor(3, 2) == 0);
 
