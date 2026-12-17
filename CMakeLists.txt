@@ -300,6 +300,24 @@ if(CPCL_BUILD_TESTS)
         COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/tests/compare.py
                 $<TARGET_FILE:cpcl_hld_submission>
                 --data ${CMAKE_CURRENT_SOURCE_DIR}/tests/data/hld-problem --timeout 2)
+
+    add_executable(cpcl_matrix_test tests/matrix_test.cpp)
+    target_link_libraries(cpcl_matrix_test PRIVATE CPCL::CPCL)
+    add_test(NAME cpcl_matrix_unit_test COMMAND cpcl_matrix_test)
+    add_executable(cpcl_matrix_problem tests/matrix_runner.cpp)
+    target_link_libraries(cpcl_matrix_problem PRIVATE CPCL::CPCL)
+    target_compile_definitions(cpcl_matrix_problem PRIVATE CPCL_FILE_IO)
+    add_test(NAME cpcl_matrix_problem_tests
+        COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/tests/compare.py
+                $<TARGET_FILE:cpcl_matrix_problem>
+                --data ${CMAKE_CURRENT_SOURCE_DIR}/tests/data/matrix-problem --timeout 2)
+    add_executable(cpcl_matrix_submission_oj submissions/matrix-multiplication-and-exponentiation.cpp)
+    add_executable(cpcl_matrix_submission submissions/matrix-multiplication-and-exponentiation.cpp)
+    target_compile_definitions(cpcl_matrix_submission PRIVATE CPCL_FILE_IO)
+    add_test(NAME cpcl_matrix_submission_tests
+        COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/tests/compare.py
+                $<TARGET_FILE:cpcl_matrix_submission>
+                --data ${CMAKE_CURRENT_SOURCE_DIR}/tests/data/matrix-problem --timeout 2)
 endif()
 include(GNUInstallDirs)
 include(CMakePackageConfigHelpers)
