@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - main
+      - cpc-4.0
   pull_request:
     branches:
       - main
@@ -38,23 +39,25 @@ jobs:
           fi
 
           echo "Found ${#files[@]} C++ files."
-
           failed=0
 
           for file in "${files[@]}"; do
             echo "::group::Checking $file"
-
-            if ! g++ -std=gnu++17 -fsyntax-only "$file"; then
+            if ! g++ -std=gnu++17 -I./include -fsyntax-only "$file"; then
               echo "::error file=$file::Compilation failed"
               failed=1
             fi
-
             echo "::endgroup::"
           done
+
+          # This must compile with no CPCL include path: it is a true single-file OJ submission.
+          if ! g++ -std=gnu++17 -fsyntax-only submissions/bit-dynamic-range-sum.cpp; then
+            echo "::error file=submissions/bit-dynamic-range-sum.cpp::Standalone OJ compilation failed"
+            failed=1
+          fi
 
           if [ "$failed" -ne 0 ]; then
             echo "Some C++ files failed compilation."
             exit 1
           fi
-
           echo "All C++ files passed!"
