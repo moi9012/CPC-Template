@@ -34,6 +34,11 @@ class LazySegmentTree {
     update(1, l, r - 1, b % MOD, c % MOD);
   }
 
+  // Add val to every element in [l, r).
+  void range_add(int l, int r, ll val) {
+    range_affine(l, r, 1, val);
+  }
+
   // Return the sum modulo MOD on [l, r).
   ll range_sum(int l, int r) {
     assert(0 <= l && l <= r && r <= n_);
