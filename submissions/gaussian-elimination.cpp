@@ -197,10 +197,10 @@ int main(int argc, char **argv) {
       for (auto &row : a)
         for (double &x : row) cin >> x;
       int status = gauss(a, n);
-      cout << status << '\\n';
+      cout << status << '\n';
       if (status == 0) {
         cout << fixed << setprecision(6);
-        for (int i = 0; i < n; ++i) cout << a[i][n] << (i + 1 == n ? '\\n' : ' ');
+        for (int i = 0; i < n; ++i) cout << a[i][n] << (i + 1 == n ? '\n' : ' ');
       }
     } else if (type == 2) {
       int n;
@@ -208,7 +208,7 @@ int main(int argc, char **argv) {
       vector<vector<double>> a(n, vector<double>(n));
       for (auto &row : a)
         for (double &x : row) cin >> x;
-      cout << fixed << setprecision(6) << determinant(a, n) << '\\n';
+      cout << fixed << setprecision(6) << determinant(a, n) << '\n';
     } else if (type == 3) {
       int n, m;
       cin >> n >> m;
@@ -219,9 +219,9 @@ int main(int argc, char **argv) {
         for (int j = 0; j <= m; ++j) a[i][j] = s[j] - '0';
       }
       int status = gauss_xor(a, n, m);
-      cout << status << '\\n';
+      cout << status << '\n';
       if (status == 0) {
-        for (int i = 0; i < m; ++i) cout << int(a[i][m]) << (i + 1 == m ? '\\n' : ' ');
+        for (int i = 0; i < m; ++i) cout << int(a[i][m]) << (i + 1 == m ? '\n' : ' ');
       }
     } else if (type == 4) {
       int n;
@@ -231,9 +231,9 @@ int main(int argc, char **argv) {
       for (auto &row : a)
         for (ll &x : row) cin >> x;
       int status = gauss_mod(a, n, p);
-      cout << status << '\\n';
+      cout << status << '\n';
       if (status == 0) {
-        for (int i = 0; i < n; ++i) cout << a[i][n] << (i + 1 == n ? '\\n' : ' ');
+        for (int i = 0; i < n; ++i) cout << a[i][n] << (i + 1 == n ? '\n' : ' ');
       }
     }
   }
