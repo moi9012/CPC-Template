@@ -1,37 +1,27 @@
 ![C++ Compile Check](https://github.com/moi9012/CPC-Template/actions/workflows/cpp-check.yml/badge.svg)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
-A C++ Competitive Programming Template.
+A reusable, header-only **C++17 Competitive Programming Library** and algorithm template collection.
 
-> **Status: Stable**
+> **Status: CPC-Template 4.0 is under development**
 >
-> CPC-Template is a completed and maintained project.
-> The core features are considered stable. Future updates will
-> focus on bug fixes, compatibility, security, and documentation.
+> Version 3.1 remains the latest stable release. The `cpc-4.0` branch is building a
+> reusable header-only library with direct `#include <CPC/...>` usage and CMake integration.
+> Existing standalone algorithm templates are being preserved during the migration.
 
-## Current Version
+## Versions
 
-The latest stable version is **3.1**.
+- **Stable:** 3.1
+- **Development:** 4.0 (minimum C++ standard: C++17)
 
-## Maintenance Policy
+## CPC-Template 4.0 goals
 
-- Core features are considered complete.
-- No major features are planned.
-- Bug fixes and compatibility updates are welcome.
-- Documentation improvements are welcome.
-- New releases will be published only when necessary.
+- **Header-only:** Include individual modules directly, without compiling a separate library.
+- **C++17:** C++17 is the minimum supported language standard.
+- **Modular API:** Public headers use the `CPC` namespace and explicit dependencies.
+- **CMake integration:** Provides the `CPC::Template` interface target and installable headers.
+- **Learning-friendly:** The existing numbered `.cpp` template directories remain available.
 
-# CPC-Template
-
-A modern **C++23 Competitive Programming Library** for algorithm learning, competitive programming, and knowledge sharing.
-
-## Features
-
-- **Modern C++23**: Use modern C++ features and conventions.
-- **Modular Design**: Algorithms and data structures are organized into independent files.
-- **Easy to Reuse**: Header-only implementations where appropriate.
-- **Well Organized**: Categorized by algorithm topics for quick navigation.
-- **Comprehensive Templates**: Includes both specialized implementations and general-purpose templates.
 
 ## Repository Structure
 
