@@ -12,20 +12,20 @@ import tempfile
 from pathlib import Path
 
 
-def tokens_equal(expected: list[str], actual: list[str]) -> bool:
+def tokens_equal(expected: list[str], actual: list[str], float_tolerance: float | None = None) -> bool:
     if len(expected) != len(actual):
         return False
     for lhs, rhs in zip(expected, actual):
         if lhs == rhs:
             continue
-        # Keep integer/status tokens exact; compare decimal/scientific tokens
-        # with an absolute tolerance to avoid formatting/rounding false WA.
-        if any(ch in lhs + rhs for ch in ".eE"):
+        # Only opt-in tests compare decimal/scientific tokens as floating point.
+        # Integer/status tokens remain exact, even when tolerance is enabled.
+        if float_tolerance is not None and any(ch in lhs + rhs for ch in ".eE"):
             try:
                 x, y = float(lhs), float(rhs)
             except ValueError:
                 return False
-            if not (math.isfinite(x) and math.isfinite(y)) or abs(x - y) > 1e-6:
+            if not (math.isfinite(x) and math.isfinite(y)) or abs(x - y) > float_tolerance:
                 return False
         else:
             return False
@@ -40,6 +40,8 @@ def main() -> int:
                         help="Time limit for each test case, in seconds")
     parser.add_argument("--memory", type=int, default=256,
                         help="Memory limit for each test case, in MiB (default: 256)")
+    parser.add_argument("--float-tolerance", type=float, default=None,
+                        help="Absolute tolerance for decimal/scientific output tokens")
     args = parser.parse_args()
 
     executable = Path(args.program).resolve()
@@ -101,7 +103,7 @@ def main() -> int:
 
             expected = answer_file.read_text(encoding="utf-8").split()
             actual = actual_file.read_text(encoding="utf-8").split()
-            if tokens_equal(expected, actual):
+            if tokens_equal(expected, actual, args.float_tolerance):
                 print(f"[PASS] {case}")
                 passed += 1
             else:
