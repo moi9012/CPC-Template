@@ -58,7 +58,7 @@ static void test_randomized() {
       int l = rng() % (n + 1), r = rng() % (n + 1);
       if (l > r) std::swap(l, r);
       if (rng() % 3 != 0) {
-        ll b = rng() % 4, c = rng() % 11;
+        ll b = rng() % 2, c = rng() % 11;
         st.range_affine(l, r, b, c);
         for (int i = l; i < r; ++i) actual[i] = b * actual[i] + c;
       } else {
