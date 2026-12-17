@@ -2,7 +2,7 @@
 #include <random>
 #include <vector>
 
-#include <CPCL/Math/Matrix.hpp>
+#include <CPCL/CPCL.hpp>
 
 using CPCL::Matrix::Matrix;
 using CPCL::Matrix::mat_pow;
