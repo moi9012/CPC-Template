@@ -7,3 +7,4 @@
 #include <CPCL/Graph/Dijkstra.hpp>
 #include <CPCL/Tree/LCA.hpp>
 #include <CPCL/Tree/TreeDiameter.hpp>
+#include <CPCL/Tree/EulerTour.hpp>
