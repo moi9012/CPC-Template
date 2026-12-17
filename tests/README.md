@@ -24,6 +24,7 @@ Data-structure suites use a 2-second per-case timeout. Mature suites target 20â€
 | Linear Sieve | Prime enumeration up to n | 108 limits | 8 designed / 100 deterministic random | 2 s |
 | Euler Phi / Mobius | Values of phi(i) and mu(i), 1 <= i <= n | 107 limits | 7 designed / 100 deterministic random | 2 s |
 | Euclidean Algorithms | GCD / Extended GCD / floor_sum | 306 operations | 6 designed / 300 deterministic random | 2 s |
+| Modular Arithmetic | Binary exponentiation / Fermat inverse / linear inverse sieve | 304 operations | 4 designed / 300 deterministic random | 2 s |
 
 Sparse Table fixtures can be regenerated with `python3 tests/generate_sparse_table.py`. Expected answers are computed by direct scanning.
 
@@ -50,3 +51,5 @@ Linear Sieve fixtures can be regenerated with `python3 tests/generate_prime_siev
 Euler Phi / Mobius fixtures can be regenerated with `python3 tests/generate_phi_mobius.py`. Expected values are computed independently using gcd counting and prime factorization.
 
 Euclidean algorithm fixtures can be regenerated with `python3 tests/generate_euclid.py`. Expected GCD values use Python's gcd; floor sums are computed by direct iteration.
+
+Modular arithmetic fixtures can be regenerated with `python3 tests/generate_modular_arithmetic.py`. Expected modular powers and inverses are computed with Python's three-argument `pow`.
