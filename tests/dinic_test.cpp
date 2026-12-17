@@ -51,10 +51,10 @@ int main() {
 
   // Original undirected triangle example: maximum flow = 7.
   CPCL::Dinic undirected(3);
+  int undirected_edge = static_cast<int>(undirected.G[0].size());
   undirected.add_undirected_edge(0, 1, 5);
   undirected.add_undirected_edge(1, 2, 3);
   undirected.add_undirected_edge(0, 2, 4);
-  int undirected_edge = static_cast<int>(undirected.G[0].size());
   assert(undirected.max_flow(0, 2) == 7);
   assert(undirected.get_edge_flow(0, undirected_edge) == 3);
 
