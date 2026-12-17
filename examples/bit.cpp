@@ -6,5 +6,5 @@ int main() {
   CPCL::BIT<long long> bit(a);
   std::cout << bit.query(1, 4) << '\n';  // 14
   bit.add(2, -3);
-  std::cout << bit.range_sum(0, 4) << '\n';  // 11
+  std::cout << bit.query(1, 4) << '\n';  // 11
 }
