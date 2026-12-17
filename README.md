@@ -1,4 +1,5 @@
 ![C++ Compile Check](https://github.com/moi9012/CPC-Template/actions/workflows/cpp-check.yml/badge.svg)
+[![Library Test](https://github.com/moi9012/CPC-Template/actions/workflows/cpc-library.yml/badge.svg)](https://github.com/moi9012/CPC-Template/actions/workflows/cpc-library.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
 A reusable, header-only **C++17 Competitive Programming Library** and algorithm template collection.
