@@ -3,12 +3,33 @@
 
 import argparse
 import difflib
+import math
 import resource
 import shutil
 import subprocess
 import sys
 import tempfile
 from pathlib import Path
+
+
+def tokens_equal(expected: list[str], actual: list[str]) -> bool:
+    if len(expected) != len(actual):
+        return False
+    for lhs, rhs in zip(expected, actual):
+        if lhs == rhs:
+            continue
+        # Keep integer/status tokens exact; compare decimal/scientific tokens
+        # with an absolute tolerance to avoid formatting/rounding false WA.
+        if any(ch in lhs + rhs for ch in ".eE"):
+            try:
+                x, y = float(lhs), float(rhs)
+            except ValueError:
+                return False
+            if not (math.isfinite(x) and math.isfinite(y)) or abs(x - y) > 1e-6:
+                return False
+        else:
+            return False
+    return True
 
 
 def main() -> int:
@@ -80,7 +101,7 @@ def main() -> int:
 
             expected = answer_file.read_text(encoding="utf-8").split()
             actual = actual_file.read_text(encoding="utf-8").split()
-            if actual == expected:
+            if tokens_equal(expected, actual):
                 print(f"[PASS] {case}")
                 passed += 1
             else:
