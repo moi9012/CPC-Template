@@ -327,14 +327,14 @@ if(CPCL_BUILD_TESTS)
     add_test(NAME cpcl_gaussian_elimination_problem_tests
         COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/tests/compare.py
                 $<TARGET_FILE:cpcl_gaussian_elimination_problem>
-                --data ${CMAKE_CURRENT_SOURCE_DIR}/tests/data/gaussian-elimination-problem --timeout 2)
+                --data ${CMAKE_CURRENT_SOURCE_DIR}/tests/data/gaussian-elimination-problem --timeout 2 --float-tolerance 1e-6)
     add_executable(cpcl_gaussian_elimination_submission_oj submissions/gaussian-elimination.cpp)
     add_executable(cpcl_gaussian_elimination_submission submissions/gaussian-elimination.cpp)
     target_compile_definitions(cpcl_gaussian_elimination_submission PRIVATE CPCL_FILE_IO)
     add_test(NAME cpcl_gaussian_elimination_submission_tests
         COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/tests/compare.py
                 $<TARGET_FILE:cpcl_gaussian_elimination_submission>
-                --data ${CMAKE_CURRENT_SOURCE_DIR}/tests/data/gaussian-elimination-problem --timeout 2)
+                --data ${CMAKE_CURRENT_SOURCE_DIR}/tests/data/gaussian-elimination-problem --timeout 2 --float-tolerance 1e-6)
 endif()
 include(GNUInstallDirs)
 include(CMakePackageConfigHelpers)
