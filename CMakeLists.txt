@@ -1,48 +1,48 @@
 cmake_minimum_required(VERSION 3.14)
-project(CPC-Template VERSION 4.0.0 LANGUAGES CXX)
+project(CPL VERSION 4.0.0 LANGUAGES CXX)
 
-add_library(CPC-Template INTERFACE)
-add_library(CPC::Template ALIAS CPC-Template)
-set_target_properties(CPC-Template PROPERTIES EXPORT_NAME Template)
+add_library(CPL INTERFACE)
+add_library(CPL::Library ALIAS CPL)
+set_target_properties(CPL PROPERTIES EXPORT_NAME Library)
 
-target_include_directories(CPC-Template INTERFACE
+target_include_directories(CPL INTERFACE
     $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
     $<INSTALL_INTERFACE:include>
 )
-target_compile_features(CPC-Template INTERFACE cxx_std_17)
+target_compile_features(CPL INTERFACE cxx_std_17)
 
-option(CPC_BUILD_TESTS "Build CPC-Template tests" ON)
-if(CPC_BUILD_TESTS)
+option(CPL_BUILD_TESTS "Build CPL tests" ON)
+if(CPL_BUILD_TESTS)
     enable_testing()
-    add_executable(cpc_dsu_test tests/dsu_test.cpp)
-    target_link_libraries(cpc_dsu_test PRIVATE CPC::Template)
-    add_test(NAME cpc_dsu_test COMMAND cpc_dsu_test)
+    add_executable(cpl_dsu_test tests/dsu_test.cpp)
+    target_link_libraries(cpl_dsu_test PRIVATE CPL::Library)
+    add_test(NAME cpl_dsu_test COMMAND cpl_dsu_test)
 endif()
 
 include(GNUInstallDirs)
 include(CMakePackageConfigHelpers)
 
-set(CPC_CMAKE_INSTALL_DIR ${CMAKE_INSTALL_LIBDIR}/cmake/CPCTemplate)
+set(CPL_CMAKE_INSTALL_DIR ${CMAKE_INSTALL_LIBDIR}/cmake/CPL)
 
 configure_package_config_file(
-    cmake/CPCTemplateConfig.cmake.in
-    ${CMAKE_CURRENT_BINARY_DIR}/CPCTemplateConfig.cmake
-    INSTALL_DESTINATION ${CPC_CMAKE_INSTALL_DIR}
+    cmake/CPLConfig.cmake.in
+    ${CMAKE_CURRENT_BINARY_DIR}/CPLConfig.cmake
+    INSTALL_DESTINATION ${CPL_CMAKE_INSTALL_DIR}
 )
 write_basic_package_version_file(
-    ${CMAKE_CURRENT_BINARY_DIR}/CPCTemplateConfigVersion.cmake
+    ${CMAKE_CURRENT_BINARY_DIR}/CPLConfigVersion.cmake
     VERSION ${PROJECT_VERSION}
     COMPATIBILITY SameMajorVersion
 )
 
 install(DIRECTORY include/ DESTINATION ${CMAKE_INSTALL_INCLUDEDIR})
-install(TARGETS CPC-Template EXPORT CPCTemplateTargets)
-install(EXPORT CPCTemplateTargets
-    NAMESPACE CPC::
-    DESTINATION ${CPC_CMAKE_INSTALL_DIR}
+install(TARGETS CPL EXPORT CPLTargets)
+install(EXPORT CPLTargets
+    NAMESPACE CPL::
+    DESTINATION ${CPL_CMAKE_INSTALL_DIR}
 )
 install(FILES
-    ${CMAKE_CURRENT_BINARY_DIR}/CPCTemplateConfig.cmake
-    ${CMAKE_CURRENT_BINARY_DIR}/CPCTemplateConfigVersion.cmake
-    DESTINATION ${CPC_CMAKE_INSTALL_DIR}
+    ${CMAKE_CURRENT_BINARY_DIR}/CPLConfig.cmake
+    ${CMAKE_CURRENT_BINARY_DIR}/CPLConfigVersion.cmake
+    DESTINATION ${CPL_CMAKE_INSTALL_DIR}
 )
