@@ -66,6 +66,26 @@ if(CPCL_BUILD_TESTS)
         COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/tests/compare.py
                 $<TARGET_FILE:cpcl_bit_submission>
                 --data ${CMAKE_CURRENT_SOURCE_DIR}/tests/data/bit-problem --timeout 2)
+
+    add_executable(cpcl_sparse_table_test tests/sparse_table_test.cpp)
+    target_link_libraries(cpcl_sparse_table_test PRIVATE CPCL::CPCL)
+    add_test(NAME cpcl_sparse_table_unit_test COMMAND cpcl_sparse_table_test)
+    add_executable(cpcl_sparse_table_problem tests/sparse_table_runner.cpp)
+    target_link_libraries(cpcl_sparse_table_problem PRIVATE CPCL::CPCL)
+    target_compile_definitions(cpcl_sparse_table_problem PRIVATE CPCL_FILE_IO)
+    add_test(NAME cpcl_sparse_table_problem_tests
+        COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/tests/compare.py
+                $<TARGET_FILE:cpcl_sparse_table_problem>
+                --data ${CMAKE_CURRENT_SOURCE_DIR}/tests/data/sparse-table-problem --timeout 2)
+    # The OJ target is compiled without CPCL include paths; the test target
+    # enables fixture-based file redirection for the same standalone source.
+    add_executable(cpcl_sparse_table_submission_oj submissions/sparse-table-static-range-min-max.cpp)
+    add_executable(cpcl_sparse_table_submission submissions/sparse-table-static-range-min-max.cpp)
+    target_compile_definitions(cpcl_sparse_table_submission PRIVATE CPCL_FILE_IO)
+    add_test(NAME cpcl_sparse_table_submission_tests
+        COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/tests/compare.py
+                $<TARGET_FILE:cpcl_sparse_table_submission>
+                --data ${CMAKE_CURRENT_SOURCE_DIR}/tests/data/sparse-table-problem --timeout 2)
 endif()
 include(GNUInstallDirs)
 include(CMakePackageConfigHelpers)
