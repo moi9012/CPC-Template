@@ -56,7 +56,7 @@ jobs:
             submissions/segment-tree-dynamic-range-minimum.cpp \
             submissions/sparse-table-static-range-min-max.cpp \
             submissions/dijkstra-shortest-routes.cpp \
-            submissions/lca-company-queries-ii.cpp \\
+            submissions/lca-company-queries-ii.cpp \
             submissions/tree-diameter.cpp; do
             echo "::group::Standalone OJ check: $file"
             if ! g++ -std=gnu++17 -fsyntax-only "$file"; then
