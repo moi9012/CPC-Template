@@ -5,30 +5,24 @@ A reusable, header-only **C++17 Competitive Programming Library** and algorithm 
 
 > **Status: CPCL 4.0 is under development**
 >
-> Version 3.1 remains the latest stable release. The `cpc-4.0` branch is building a
-> reusable header-only library with direct `#include <CPCL/...>` usage and CMake integration.
-> Existing standalone algorithm templates are being preserved during the migration.
+> Version 3.1 remains the latest stable release. The `cpc-4.0` branch is building a reusable header-only library with direct `#include <CPCL/...>` usage and CMake integration. Existing standalone algorithm templates are being preserved during the migration.
 
-## Versions
+## CPCL 4.0
 
-- **Stable:** 3.1
-- **Development:** 4.0 (minimum C++ standard: C++17)
-
-## CPCL 4.0 goals
-
-- **Header-only:** Include individual modules directly, without compiling a separate library.
-- **C++17:** C++17 is the minimum supported language standard.
-- **Modular API:** Public headers use the `CPCL` namespace and explicit dependencies.
-- **CMake integration:** Provides the `CPCL::CPCL` interface target and installable headers.
-- **Learning-friendly:** The existing numbered `.cpp` template directories remain available.
-
+- Header-only C++17 library, namespace `CPCL`, public headers under `include/CPCL/`.
+- CMake target `CPCL::CPCL`; supports direct include, subdirectory integration, and installation.
+- Existing numbered `.cpp` templates remain available.
+- `submissions/` contains standalone OJ-ready source files that do not require installing or downloading CPCL.
 
 ## Repository Structure
 
 | Directory | Description |
 |---|---|
-| `00-Base/` | Basic utilities and fundamental templates |
-| `01-Data-Structure/` | Data structures |
+| `include/CPCL/` | Reusable CPCL headers |
+| `submissions/` | Standalone single-file OJ submissions |
+| `tests/` | Unit tests, problem drivers, comparator, and regression data |
+| `docs/` | Design notes and classic problem explanations |
+| `01-Data-Structure/` | Original data-structure templates |
 | `02-Tree/` | Tree algorithms |
 | `03-Graph-Theory/` | Graph algorithms |
 | `04-DP/` | Dynamic programming |
@@ -36,48 +30,35 @@ A reusable, header-only **C++17 Competitive Programming Library** and algorithm 
 | `06-String/` | String algorithms |
 | `07-Game-Theory/` | Game theory |
 | `08-Geometry/` | Computational geometry |
-| `09-Tools/` | General tools and auxiliary utilities |
-| `docs/` | Documentation and algorithm notes |
+| `09-Tools/` | Utilities |
 
 ## Quick Start
 
-Clone the repository:
+Clone the repository and include the `include/` directory:
 
 ```bash
 git clone https://github.com/moi9012/CPC-Template.git
 cd CPC-Template
-```
-
-### Direct include
-
-Add the repository's `include/` directory to your compiler search path:
-
-```bash
 g++ -std=c++17 -O2 -I./include main.cpp -o main
 ```
 
-Then include a module in your source file:
-
 ```cpp
-#include <CPCL/DS/DSU.hpp>
-
+#include <CPCL/DS/BIT.hpp>
 int main() {
-    CPCL::DSU dsu(10);
-    dsu.unite(0, 1);
-    return dsu.connected(0, 1) ? 0 : 1;
+    CPCL::BIT<long long> bit(10);
+    bit.add(3, 7);
+    return bit.range_sum(0, 10) == 7 ? 0 : 1;
 }
 ```
 
-### CMake subdirectory integration
+### CMake integration
 
 ```cmake
 add_subdirectory(path/to/CPC-Template)
 target_link_libraries(your_target PRIVATE CPCL::CPCL)
 ```
 
-### Install and use from another CMake project
-
-Install CPCL:
+### Install and use
 
 ```bash
 cmake -S . -B build -DCMAKE_INSTALL_PREFIX=/your/prefix
@@ -85,16 +66,24 @@ cmake --build build
 cmake --install build
 ```
 
-In the consuming project:
+Consumer project:
 
 ```cmake
 find_package(CPCL CONFIG REQUIRED)
 target_link_libraries(your_target PRIVATE CPCL::CPCL)
 ```
 
-If needed, set `CMAKE_PREFIX_PATH` to the installation prefix.
+### Online judge
 
-### Build and run tests
+If the OJ accepts only one source file, submit a standalone file from `submissions/`, for example:
+
+```bash
+g++ -std=c++17 -O2 submissions/bit-dynamic-range-sum.cpp -o solution
+```
+
+No CPCL installation or `-Iinclude` option is required. Test-only file redirection is enabled only by the `CPCL_FILE_IO` macro; normal OJ compilation uses stdin/stdout.
+
+### Build and test
 
 ```bash
 cmake -S . -B build -DCPCL_BUILD_TESTS=ON
@@ -102,53 +91,8 @@ cmake --build build --parallel
 ctest --test-dir build --output-on-failure
 ```
 
-## Download a Release Package
+## Releases
 
-Pre-built source archives are published on the [GitHub Releases](https://github.com/moi9012/CPC-Template/releases) page.
+See [GitHub Releases](https://github.com/moi9012/CPC-Template/releases) for source archives and checksums.
 
-Each version provides:
-
-- **ZIP archive** — convenient for Windows and general use.
-- **TAR.GZ archive** — convenient for Linux and macOS.
-- **SHA256SUMS** — checksums for verifying downloaded archives.
-
-To download the latest stable package, visit [Latest Release](https://github.com/moi9012/CPC-Template/releases/latest).
-
-To create a new release, push a semantic version tag (for example, `v1.2.3`):
-
-```bash
-git tag v1.2.3
-git push origin v1.2.3
-```
-
-GitHub Actions will automatically package the tracked files at that tag and attach the archives and checksum file to the corresponding GitHub Release. Tags containing a hyphen (such as `v1.2.3-rc.1`) are published as prereleases.
-
-## Compilation
-
-The project uses **C++17**.
-
-Compile your solution with:
-
-```bash
-g++ -std=c++17 -O2 -Wall -Wextra main.cpp -o main
-```
-
-## Coding Style
-
-- Prefer clear and readable implementations.
-- Use modern C++17 features where appropriate.
-- Keep independent algorithms modular.
-- Use `.hpp` for reusable header implementations.
-- Keep comprehensive templates available for contest use.
-
-## Goals
-
-This repository serves three purposes:
-
-1. **Competitive Programming** — Reusable templates for programming contests.
-2. **Algorithm Learning** — A structured collection of algorithms and data structures.
-3. **Knowledge Sharing** — An organized and maintainable reference for the community.
-
----
-
-**License:** This project is licensed under the [MIT License](LICENSE).
+**License:** [MIT](LICENSE).

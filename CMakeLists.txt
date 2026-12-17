@@ -31,6 +31,12 @@ if(CPCL_BUILD_TESTS)
         COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/tests/compare.py
                 $<TARGET_FILE:cpcl_bit_problem>
                 --data ${CMAKE_CURRENT_SOURCE_DIR}/tests/data/bit-problem --timeout 2)
+    add_executable(cpcl_bit_submission submissions/bit-dynamic-range-sum.cpp)
+    target_compile_definitions(cpcl_bit_submission PRIVATE CPCL_FILE_IO)
+    add_test(NAME cpcl_bit_submission_tests
+        COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/tests/compare.py
+                $<TARGET_FILE:cpcl_bit_submission>
+                --data ${CMAKE_CURRENT_SOURCE_DIR}/tests/data/bit-problem --timeout 2)
 endif()
 include(GNUInstallDirs)
 include(CMakePackageConfigHelpers)
