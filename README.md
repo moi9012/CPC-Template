@@ -1,4 +1,5 @@
 ![C++ Compile Check](https://github.com/moi9012/CPC-Template/actions/workflows/cpp-check.yml/badge.svg)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
 A C++ Competitive Programming Template.
 
@@ -108,4 +109,4 @@ This repository serves three purposes:
 
 ---
 
-**License:** See [LICENSE](LICENSE) if available.
+**License:** This project is licensed under the [MIT License](LICENSE).
