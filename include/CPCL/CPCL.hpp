@@ -6,6 +6,7 @@
 #include <CPCL/DS/SparseTable.hpp>
 #include <CPCL/Graph/Dijkstra.hpp>
 #include <CPCL/Graph/Dinic.hpp>
+#include <CPCL/Graph/MCMF.hpp>
 #include <CPCL/Tree/LCA.hpp>
 #include <CPCL/Tree/TreeDiameter.hpp>
 #include <CPCL/Tree/EulerTour.hpp>
