@@ -1,13 +1,14 @@
 ![C++ Compile Check](https://github.com/moi9012/CPC-Template/actions/workflows/cpp-check.yml/badge.svg)
+[![Library Test](https://github.com/moi9012/CPC-Template/actions/workflows/cpc-library.yml/badge.svg?branch=cpc-4.0)](https://github.com/moi9012/CPC-Template/actions/workflows/cpc-library.yml?query=branch%3Acpc-4.0)
+![Project Status](https://img.shields.io/badge/Project%20Status-In%20Construction-orange)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
 A C++ Competitive Programming Template.
 
-> **Status: Stable**
+> **Status: In Construction**
 >
-> CPC-Template is a completed and maintained project.
-> The core features are considered stable. Future updates will
-> focus on bug fixes, compatibility, security, and documentation.
+> The next development version is currently under construction on the `cpc-4.0` branch.
+> Version **3.1** remains the latest stable release.
 
 ## Current Version
 
@@ -15,11 +16,10 @@ The latest stable version is **3.1**.
 
 ## Maintenance Policy
 
-- Core features are considered complete.
-- No major features are planned.
-- Bug fixes and compatibility updates are welcome.
-- Documentation improvements are welcome.
-- New releases will be published only when necessary.
+- The current stable release is **3.1**.
+- The next development version is being built and tested on `cpc-4.0`.
+- Bug fixes, compatibility updates, and documentation improvements are welcome.
+- New stable releases will be published after development and testing are complete.
 
 # CPC-Template
 
