@@ -8,6 +8,7 @@
 #include <CPCL/Graph/Dinic.hpp>
 #include <CPCL/Graph/MCMF.hpp>
 #include <CPCL/Graph/Tarjan.hpp>
+#include <CPCL/Math/PrimeSieve.hpp>
 #include <CPCL/Tree/LCA.hpp>
 #include <CPCL/Tree/TreeDiameter.hpp>
 #include <CPCL/Tree/EulerTour.hpp>
