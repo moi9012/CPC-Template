@@ -31,6 +31,23 @@ if(CPCL_BUILD_TESTS)
         COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/tests/compare.py
                 $<TARGET_FILE:cpcl_bit_problem>
                 --data ${CMAKE_CURRENT_SOURCE_DIR}/tests/data/bit-problem --timeout 2)
+    add_executable(cpcl_segment_tree_test tests/segment_tree_test.cpp)
+    target_link_libraries(cpcl_segment_tree_test PRIVATE CPCL::CPCL)
+    add_test(NAME cpcl_segment_tree_unit_test COMMAND cpcl_segment_tree_test)
+    add_executable(cpcl_segment_tree_problem tests/segment_tree_runner.cpp)
+    target_link_libraries(cpcl_segment_tree_problem PRIVATE CPCL::CPCL)
+    target_compile_definitions(cpcl_segment_tree_problem PRIVATE CPCL_FILE_IO)
+    add_test(NAME cpcl_segment_tree_problem_tests
+        COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/tests/compare.py
+                $<TARGET_FILE:cpcl_segment_tree_problem>
+                --data ${CMAKE_CURRENT_SOURCE_DIR}/tests/data/segment-tree-problem --timeout 2)
+    add_executable(cpcl_segment_tree_submission_oj submissions/segment-tree-dynamic-range-minimum.cpp)
+    add_executable(cpcl_segment_tree_submission submissions/segment-tree-dynamic-range-minimum.cpp)
+    target_compile_definitions(cpcl_segment_tree_submission PRIVATE CPCL_FILE_IO)
+    add_test(NAME cpcl_segment_tree_submission_tests
+        COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/tests/compare.py
+                $<TARGET_FILE:cpcl_segment_tree_submission>
+                --data ${CMAKE_CURRENT_SOURCE_DIR}/tests/data/segment-tree-problem --timeout 2)
     # Compile the same source without test-only file I/O or CPCL include paths.
     add_executable(cpcl_bit_submission_oj submissions/bit-dynamic-range-sum.cpp)
     add_executable(cpcl_bit_submission submissions/bit-dynamic-range-sum.cpp)
