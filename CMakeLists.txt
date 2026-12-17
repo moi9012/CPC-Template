@@ -103,6 +103,23 @@ if(CPCL_BUILD_TESTS)
         COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/tests/compare.py
                 $<TARGET_FILE:cpcl_dijkstra_submission>
                 --data ${CMAKE_CURRENT_SOURCE_DIR}/tests/data/dijkstra-problem --timeout 2)
+    add_executable(cpcl_tree_diameter_test tests/tree_diameter_test.cpp)
+    target_link_libraries(cpcl_tree_diameter_test PRIVATE CPCL::CPCL)
+    add_test(NAME cpcl_tree_diameter_unit_test COMMAND cpcl_tree_diameter_test)
+    add_executable(cpcl_tree_diameter_problem tests/tree_diameter_runner.cpp)
+    target_link_libraries(cpcl_tree_diameter_problem PRIVATE CPCL::CPCL)
+    target_compile_definitions(cpcl_tree_diameter_problem PRIVATE CPCL_FILE_IO)
+    add_test(NAME cpcl_tree_diameter_problem_tests
+        COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/tests/compare.py
+                $<TARGET_FILE:cpcl_tree_diameter_problem>
+                --data ${CMAKE_CURRENT_SOURCE_DIR}/tests/data/tree-diameter-problem --timeout 2)
+    add_executable(cpcl_tree_diameter_submission_oj submissions/tree-diameter.cpp)
+    add_executable(cpcl_tree_diameter_submission submissions/tree-diameter.cpp)
+    target_compile_definitions(cpcl_tree_diameter_submission PRIVATE CPCL_FILE_IO)
+    add_test(NAME cpcl_tree_diameter_submission_tests
+        COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/tests/compare.py
+                $<TARGET_FILE:cpcl_tree_diameter_submission>
+                --data ${CMAKE_CURRENT_SOURCE_DIR}/tests/data/tree-diameter-problem --timeout 2)
     add_executable(cpcl_lca_test tests/lca_test.cpp)
     target_link_libraries(cpcl_lca_test PRIVATE CPCL::CPCL)
     add_test(NAME cpcl_lca_unit_test COMMAND cpcl_lca_test)
