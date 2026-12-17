@@ -336,9 +336,10 @@ if(CPCL_BUILD_TESTS)
                 $<TARGET_FILE:cpcl_gaussian_elimination_submission>
                 --data ${CMAKE_CURRENT_SOURCE_DIR}/tests/data/gaussian-elimination-problem --timeout 2 --float-tolerance 1e-6)
     # Compile and test the untouched reference implementation through a file-I/O wrapper.
+    add_executable(cpcl_gaussian_elimination_other_std_oj other_std/gaussian_elimination.cpp)
+    target_compile_features(cpcl_gaussian_elimination_other_std_oj PRIVATE cxx_std_17)
     add_executable(cpcl_gaussian_elimination_other_std other_std/gaussian_elimination_file.cpp)
     target_compile_features(cpcl_gaussian_elimination_other_std PRIVATE cxx_std_17)
-    target_compile_definitions(cpcl_gaussian_elimination_other_std PRIVATE CPCL_FILE_IO)
     add_test(NAME cpcl_gaussian_elimination_other_std_tests
         COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/tests/compare.py
                 $<TARGET_FILE:cpcl_gaussian_elimination_other_std>
