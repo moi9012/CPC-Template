@@ -50,7 +50,7 @@ if(CPCL_BUILD_TESTS)
     add_test(NAME cpcl_segment_tree_problem_tests
         COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/tests/compare.py
                 $<TARGET_FILE:cpcl_segment_tree_problem>
-                --data ${CMAKE_CURRENT_SOURCE_DIR}/tests/data/segment-tree-problem --timeout 2)
+                --data ${CMAKE_CURRENT_SOURCE_DIR}/tests/data/segment-tree-affine --timeout 2)
     add_executable(cpcl_segment_tree_submission_oj submissions/segment-tree-dynamic-range-minimum.cpp)
     add_executable(cpcl_segment_tree_submission submissions/segment-tree-dynamic-range-minimum.cpp)
     target_compile_definitions(cpcl_segment_tree_submission PRIVATE CPCL_FILE_IO)
