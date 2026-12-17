@@ -192,6 +192,33 @@ void solve() {
  *      // 找最接近 x 的元素（利用 lower_bound）
  *      auto p = s.lower_bound(x);
  *      // p 是 >=x 最小；若 p!=begin 则 prev(p) 是 <x 最大，二者比较即为最近
+ * 
+ *  ---------------------------- 4.1 map / set 查找第k大/小，复杂度O(k) ----------------------------
+ *      // k 从 1 开始，标准 set / map 不支持随机访问
+ *      // advance 最坏 O(k)，整体复杂度 O(k)
+ *
+ *      // set：第 k 小
+ *      auto it1 = s.begin();
+ *      advance(it1, k - 1);
+ *      // *it1 即第 k 小元素，O(k)
+ *
+ *      // set：第 k 大
+ *      auto it2 = s.rbegin();
+ *      advance(it2, k - 1);
+ *      // *it2 即第 k 大元素，O(k)
+ *
+ *      // map：第 k 小（按照 key）
+ *      auto it3 = mp.begin();
+ *      advance(it3, k - 1);
+ *      // it3->fi 是第 k 小的 key，O(k)
+ *
+ *      // map：第 k 大（按照 key）
+ *      auto it4 = mp.rbegin();
+ *      advance(it4, k - 1);
+ *      // it4->fi 是第 k 大的 key，O(k)
+ *
+ *      // 注意：保证 1 <= k <= 容器大小
+ *      // 高频排名查询：使用 PBDS，支持 O(log n) 第 k 大 / 第 k 小
  *
  * ---------------------------- 5. bitset 初始化 / 修改 / 计数 ----------------------------
  *
