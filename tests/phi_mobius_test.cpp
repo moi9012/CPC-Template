@@ -1,14 +1,18 @@
 #include <cassert>
-#include <numeric>
 #include <random>
 #include <vector>
 
 #include <CPCL/Math/PhiMobius.hpp>
 
 static int brute_phi(int n) {
-  int result = 0;
-  for (int x = 1; x <= n; ++x)
-    if (std::gcd(x, n) == 1) ++result;
+  int result = n;
+  int x = n;
+  for (int p = 2; p * p <= x; ++p) {
+    if (x % p) continue;
+    result -= result / p;
+    while (x % p == 0) x /= p;
+  }
+  if (x > 1) result -= result / x;
   return result;
 }
 
