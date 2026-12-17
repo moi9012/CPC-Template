@@ -64,18 +64,22 @@ int main(int argc, char** argv) {
   ios::sync_with_stdio(false);
   cin.tie(nullptr);
 
-  int n, q;
-  cin >> n >> q;
-  LCA lca(n);
-  for (int v = 1; v < n; ++v) {
-    int p;
-    cin >> p;
-    lca.add_edge(p - 1, v);
-  }
-  lca.build();
-  while (q--) {
-    int u, v;
-    cin >> u >> v;
-    cout << lca.query(u - 1, v - 1) + 1 << '\n';
+  int tests;
+  if (!(cin >> tests)) return 0;
+  while (tests--) {
+    int n, q;
+    cin >> n >> q;
+    LCA lca(n);
+    for (int v = 1; v < n; ++v) {
+      int p;
+      cin >> p;
+      lca.add_edge(p - 1, v);
+    }
+    lca.build();
+    while (q--) {
+      int u, v;
+      cin >> u >> v;
+      cout << lca.query(u - 1, v - 1) + 1 << '\n';
+    }
   }
 }
