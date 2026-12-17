@@ -1,8 +1,8 @@
 #include <iostream>
-#include <CPC/DS/DSU.hpp>
+#include <CPL/DS/DSU.hpp>
 
 int main() {
-  CPC::DSU dsu(5);
+  CPL::DSU dsu(5);
   dsu.unite(0, 1);
   dsu.unite(1, 2);
 
