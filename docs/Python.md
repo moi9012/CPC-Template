@@ -332,7 +332,170 @@ python3 check.py
 
 ---
 
-## 7. 竞赛使用建议（Summary）
+## 7. Python 小技巧（Python Tricks）
+
+Python 提供了一些简洁的语法，可以减少代码量，提高竞赛编程效率。
+
+### (1) 连续比较（Chained Comparisons）
+
+Python 支持连续比较，不需要使用 `&&`。
+
+```python
+if 0 < x < n:
+    pass
+
+if a <= x <= b:
+    pass
+```
+
+等价于：
+
+```python
+if 0 < x and x < n:
+    pass
+```
+
+### (2) 多变量赋值（Multiple Assignment）
+
+可以同时给多个变量赋值，也可以直接交换变量。
+
+```python
+a, b = 1, 2
+a, b = b, a                  # 交换变量
+
+x = y = z = 0                # 多个变量赋相同的值
+```
+
+注意：`a = b = []` 会让两个变量引用同一个列表，修改其中一个也会影响另一个。
+
+### (3) 列表推导式（List Comprehension）
+
+快速创建列表，代替简单的循环。
+
+```python
+a = [i for i in range(n)]
+b = [i * i for i in range(n)]
+c = [i for i in range(n) if i % 2 == 0]
+```
+
+也可以进行二维列表初始化：
+
+```python
+a = [[0] * m for _ in range(n)]
+```
+
+注意：不要使用 `[[0] * m] * n` 初始化二维数组，否则每一行会引用同一个列表。
+
+### (4) 解包（Unpacking）
+
+使用 `*` 解包列表，使用 `**` 解包字典。
+
+```python
+a = [1, 2, 3]
+x, y, z = a
+
+print(*a)                    # 输出：1 2 3
+print(*a, sep="\n")          # 每个元素单独一行
+```
+
+也可以使用 `*` 接收剩余元素：
+
+```python
+a, *b, c = [1, 2, 3, 4, 5]
+# a = 1, b = [2, 3, 4], c = 5
+```
+
+### (5) 三元表达式（Conditional Expression）
+
+可以使用一行表达式完成简单的条件赋值。
+
+```python
+ans = a if a > b else b
+```
+
+等价于：
+
+```python
+if a > b:
+    ans = a
+else:
+    ans = b
+```
+
+### (6) enumerate 遍历
+
+同时获取元素下标和值。
+
+```python
+for i, x in enumerate(a):
+    pass
+```
+
+也可以指定起始下标：
+
+```python
+for i, x in enumerate(a, 1):
+    pass
+```
+
+### (7) zip 同时遍历多个序列
+
+```python
+for x, y in zip(a, b):
+    pass
+```
+
+`zip()` 默认按照最短序列的长度停止。
+
+### (8) 集合与字典的快速查找
+
+```python
+st = set(a)
+if x in st:
+    pass
+
+mp = {}
+mp[x] = mp.get(x, 0) + 1
+```
+
+- `set`：元素唯一，平均情况下查找复杂度为 \(O(1)\)。
+- `dict`：键值映射，平均情况下查找复杂度为 \(O(1)\)。
+- `get(key, default)`：获取键对应的值，不存在时返回默认值。
+
+### (9) 交换与反转
+
+```python
+a.reverse()                  # 原地反转列表
+b = a[::-1]                  # 返回反转后的新列表
+s = s[::-1]                  # 反转字符串
+```
+
+### (10) all 与 any
+
+```python
+all(x > 0 for x in a)        # 所有元素都满足条件
+any(x > 0 for x in a)        # 至少一个元素满足条件
+```
+
+- `all()`：所有条件均为真时返回 `True`。
+- `any()`：至少一个条件为真时返回 `True`。
+
+### (11) 常用内置函数
+
+| 函数 | 作用 |
+|---|---|
+| `abs(x)` | 绝对值 |
+| `pow(a, b)` | 计算 \(a^b\) |
+| `pow(a, b, mod)` | 计算 \(a^b \bmod mod\) |
+| `divmod(a, b)` | 同时获取商和余数 |
+| `round(x)` | 四舍五入到指定精度（注意浮点数舍入规则） |
+| `len(a)` | 获取长度 |
+| `sorted(a)` | 返回排序后的新列表 |
+| `reversed(a)` | 返回反向迭代器 |
+
+
+
+## 8. 竞赛使用建议（Summary）
 
 | 场景 | 推荐语言 | 原因 |
 |---|---|---|
