@@ -1,59 +1,48 @@
 cmake_minimum_required(VERSION 3.14)
 project(CPCL VERSION 4.0.0 LANGUAGES CXX)
-
 add_library(CPCL INTERFACE)
 add_library(CPCL::CPCL ALIAS CPCL)
 set_target_properties(CPCL PROPERTIES EXPORT_NAME CPCL)
-
 target_include_directories(CPCL INTERFACE
     $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
-    $<INSTALL_INTERFACE:include>
-)
+    $<INSTALL_INTERFACE:include>)
 target_compile_features(CPCL INTERFACE cxx_std_17)
-
 option(CPCL_BUILD_TESTS "Build CPCL tests" ON)
 if(CPCL_BUILD_TESTS)
     enable_testing()
     find_package(Python3 COMPONENTS Interpreter REQUIRED)
-
     add_executable(cpcl_dsu_test tests/dsu_test.cpp)
     target_link_libraries(cpcl_dsu_test PRIVATE CPCL::CPCL)
     add_test(NAME cpcl_dsu_unit_test COMMAND cpcl_dsu_test)
-
-    # CSES 1676-style DSU problem with file-based test cases.
     add_executable(cpcl_dsu_problem tests/dsu_runner.cpp)
     target_link_libraries(cpcl_dsu_problem PRIVATE CPCL::CPCL)
     target_compile_definitions(cpcl_dsu_problem PRIVATE CPCL_FILE_IO)
-    add_test(
-        NAME cpcl_dsu_problem_tests
-        COMMAND ${Python3_EXECUTABLE}
-                ${CMAKE_CURRENT_SOURCE_DIR}/tests/compare.py
+    add_test(NAME cpcl_dsu_problem_tests
+        COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/tests/compare.py
                 $<TARGET_FILE:cpcl_dsu_problem>
-                --data ${CMAKE_CURRENT_SOURCE_DIR}/tests/data/dsu-problem
-                --timeout 2
-    )
+                --data ${CMAKE_CURRENT_SOURCE_DIR}/tests/data/dsu-problem --timeout 2)
+    add_executable(cpcl_bit_test tests/bit_test.cpp)
+    target_link_libraries(cpcl_bit_test PRIVATE CPCL::CPCL)
+    add_test(NAME cpcl_bit_unit_test COMMAND cpcl_bit_test)
+    add_executable(cpcl_bit_problem tests/bit_runner.cpp)
+    target_link_libraries(cpcl_bit_problem PRIVATE CPCL::CPCL)
+    target_compile_definitions(cpcl_bit_problem PRIVATE CPCL_FILE_IO)
+    add_test(NAME cpcl_bit_problem_tests
+        COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/tests/compare.py
+                $<TARGET_FILE:cpcl_bit_problem>
+                --data ${CMAKE_CURRENT_SOURCE_DIR}/tests/data/bit-problem --timeout 2)
 endif()
-
 include(GNUInstallDirs)
 include(CMakePackageConfigHelpers)
 set(CPCL_CMAKE_INSTALL_DIR ${CMAKE_INSTALL_LIBDIR}/cmake/CPCL)
-
-configure_package_config_file(
-    cmake/CPCLConfig.cmake.in
+configure_package_config_file(cmake/CPCLConfig.cmake.in
     ${CMAKE_CURRENT_BINARY_DIR}/CPCLConfig.cmake
-    INSTALL_DESTINATION ${CPCL_CMAKE_INSTALL_DIR}
-)
-write_basic_package_version_file(
-    ${CMAKE_CURRENT_BINARY_DIR}/CPCLConfigVersion.cmake
-    VERSION ${PROJECT_VERSION}
-    COMPATIBILITY SameMajorVersion
-)
-
+    INSTALL_DESTINATION ${CPCL_CMAKE_INSTALL_DIR})
+write_basic_package_version_file(${CMAKE_CURRENT_BINARY_DIR}/CPCLConfigVersion.cmake
+    VERSION ${PROJECT_VERSION} COMPATIBILITY SameMajorVersion)
 install(DIRECTORY include/ DESTINATION ${CMAKE_INSTALL_INCLUDEDIR})
 install(TARGETS CPCL EXPORT CPCLTargets)
 install(EXPORT CPCLTargets NAMESPACE CPCL:: DESTINATION ${CPCL_CMAKE_INSTALL_DIR})
-install(FILES
-    ${CMAKE_CURRENT_BINARY_DIR}/CPCLConfig.cmake
-    ${CMAKE_CURRENT_BINARY_DIR}/CPCLConfigVersion.cmake
-    DESTINATION ${CPCL_CMAKE_INSTALL_DIR}
-)
+install(FILES ${CMAKE_CURRENT_BINARY_DIR}/CPCLConfig.cmake
+              ${CMAKE_CURRENT_BINARY_DIR}/CPCLConfigVersion.cmake
+        DESTINATION ${CPCL_CMAKE_INSTALL_DIR})
