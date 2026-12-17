@@ -50,16 +50,16 @@ jobs:
             echo "::endgroup::"
           done
 
-          # This must compile with no CPCL include path: it is a true single-file OJ submission.
-          if ! g++ -std=gnu++17 -fsyntax-only submissions/bit-dynamic-range-sum.cpp; then
-            echo "::error file=submissions/bit-dynamic-range-sum.cpp::Standalone OJ compilation failed"
-            failed=1
-          fi
-
-          if ! g++ -std=gnu++17 -fsyntax-only submissions/segment-tree-dynamic-range-minimum.cpp; then
-            echo "::error file=submissions/segment-tree-dynamic-range-minimum.cpp::Standalone OJ compilation failed"
-            failed=1
-          fi
+          # These submissions must compile without CPCL include paths.
+          for file in \
+            submissions/bit-dynamic-range-sum.cpp \
+            submissions/segment-tree-dynamic-range-minimum.cpp \
+            submissions/sparse-table-static-range-min-max.cpp; do
+            if ! g++ -std=gnu++17 -fsyntax-only "$file"; then
+              echo "::error file=$file::Standalone OJ compilation failed"
+              failed=1
+            fi
+          done
 
           if [ "$failed" -ne 0 ]; then
             echo "Some C++ files failed compilation."
