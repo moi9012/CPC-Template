@@ -1,26 +1,22 @@
 #pragma once
-#include <algorithm>
+
 #include <cassert>
+#include <memory>
 #include <utility>
 #include <vector>
 
+#include <CPCL/DS/LazySegmentTree.hpp>
+
 namespace CPCL {
 
-// Heavy-light decomposition of an unweighted tree.
-// Vertices are 0-indexed. Each subtree maps to [pos(u), pos(u)+subtree_size(u)).
-// path_segments(u,v) returns disjoint intervals in u-to-v traversal order;
-// reversed=true means traverse the interval from right to left.
-// Build: O(n); LCA: O(log n); path decomposition: O(log n) segments; space: O(n).
+// Heavy-light decomposition with range-add / range-sum operations.
+// Vertices are 0-indexed; dfn values are 0-indexed and ranges are [l, r).
+// Build: O(n); each path / subtree operation: O(log^2 n) / O(log n).
 class HeavyLightDecomposition {
  public:
-  struct PathSegment {
-    int l, r;
-    bool reversed;
-  };
-
   explicit HeavyLightDecomposition(int n)
-      : graph_(n), parent_(n,-1), depth_(n,0), size_(n,0), heavy_(n,-1),
-        head_(n,-1), pos_(n,-1), vertex_at_(n,-1), built_(false) {
+      : graph_(n), fa_(n, -1), dep_(n, 0), sz_(n, 0), son_(n, -1),
+        top_(n, -1), dfn_(n, -1), rnk_(n, -1), tim_(0), built_(false) {
     assert(n > 0);
   }
 
@@ -28,117 +24,164 @@ class HeavyLightDecomposition {
 
   void add_edge(int u, int v) {
     assert(!built_);
-    check_index(u); check_index(v); assert(u != v);
-    graph_[u].push_back(v); graph_[v].push_back(u);
+    check_index(u);
+    check_index(v);
+    assert(u != v);
+    graph_[u].push_back(v);
+    graph_[v].push_back(u);
   }
 
-  void build(int root = 0) {
+  // Initialize the decomposition and the segment tree.
+  // values[u] is the initial value of vertex u.
+  void build(const std::vector<long long>& values, int root = 0) {
     check_index(root);
-    parent_.assign(size(),-1); depth_.assign(size(),0);
-    size_.assign(size(),1); heavy_.assign(size(),-1);
-    head_.assign(size(),-1); pos_.assign(size(),-1);
-    vertex_at_.assign(size(),-1);
+    assert(static_cast<int>(values.size()) == size());
 
-    std::vector<int> order;
-    order.reserve(size());
-    order.push_back(root);
-    parent_[root] = root;
-    for (int i=0; i<static_cast<int>(order.size()); ++i) {
-      int u=order[i];
-      for (int v:graph_[u]) if(v!=parent_[u]) {
-        assert(parent_[v]==-1);
-        parent_[v]=u;
-        depth_[v]=depth_[u]+1;
-        order.push_back(v);
-      }
-    }
-    assert(static_cast<int>(order.size())==size());
+    dfs1(root);
+    dfs2(root, root);
 
-    for (int i=static_cast<int>(order.size())-1; i>=0; --i) {
-      int u=order[i], best=0;
-      for(int v:graph_[u]) if(parent_[v]==u) {
-        size_[u]+=size_[v];
-        if(size_[v]>best) best=size_[v],heavy_[u]=v;
-      }
-    }
-
-    // Process heavy chains. Light subtrees are stacked so that a deeper
-    // chain vertex's light subtrees are visited before those of its ancestors.
-    int timer=0;
-    std::vector<std::pair<int,int>> tasks{{root,root}};
-    while(!tasks.empty()) {
-      auto [start,chain_head]=tasks.back(); tasks.pop_back();
-      for(int u=start;u!=-1;u=heavy_[u]) {
-        head_[u]=chain_head;
-        pos_[u]=timer;
-        vertex_at_[timer++]=u;
-        std::vector<int> light;
-        for(int v:graph_[u]) if(parent_[v]==u && v!=heavy_[u]) light.push_back(v);
-        for(int i=static_cast<int>(light.size())-1;i>=0;--i)
-          tasks.push_back({light[i],light[i]});
-      }
-    }
-    assert(timer==size());
-    built_=true;
+    std::vector<long long> base(size());
+    for (int u = 0; u < size(); ++u) base[dfn_[u]] = values[u];
+    seg_.reset(new LazySegmentTree(base));
+    built_ = true;
   }
 
-  int parent(int u) const { check_vertex(u); return parent_[u]; }
-  int depth(int u) const { check_vertex(u); return depth_[u]; }
-  int subtree_size(int u) const { check_vertex(u); return size_[u]; }
-  int head(int u) const { check_vertex(u); return head_[u]; }
-  int pos(int u) const { check_vertex(u); return pos_[u]; }
-  int vertex_at(int p) const {
-    check_built(); assert(0<=p && p<size()); return vertex_at_[p];
-  }
-  std::pair<int,int> subtree_range(int u) const {
-    check_vertex(u); return {pos_[u],pos_[u]+size_[u]};
-  }
-
-  int lca(int u,int v) const {
-    check_vertex(u); check_vertex(v);
-    while(head_[u]!=head_[v]) {
-      if(depth_[head_[u]]>depth_[head_[v]]) u=parent_[head_[u]];
-      else v=parent_[head_[v]];
-    }
-    return depth_[u]<depth_[v]?u:v;
+  int fa(int u) const { check_vertex(u); return fa_[u]; }
+  int dep(int u) const { check_vertex(u); return dep_[u]; }
+  int sz(int u) const { check_vertex(u); return sz_[u]; }
+  int son(int u) const { check_vertex(u); return son_[u]; }
+  int top(int u) const { check_vertex(u); return top_[u]; }
+  int dfn(int u) const { check_vertex(u); return dfn_[u]; }
+  int rnk(int p) const {
+    check_built();
+    assert(0 <= p && p < size());
+    return rnk_[p];
   }
 
-  int distance(int u,int v) const {
-    int p=lca(u,v);
-    return depth_[u]+depth_[v]-2*depth_[p];
+  // Add val to every vertex on the path from u to v.
+  void path_update(int u, int v, long long val) {
+    check_vertex(u);
+    check_vertex(v);
+    while (top_[u] != top_[v]) {
+      if (dep_[top_[u]] < dep_[top_[v]]) std::swap(u, v);
+      seg_->range_add(dfn_[top_[u]], dfn_[u] + 1, val);
+      u = fa_[top_[u]];
+    }
+    if (dep_[u] > dep_[v]) std::swap(u, v);
+    seg_->range_add(dfn_[u], dfn_[v] + 1, val);
   }
 
-  std::vector<PathSegment> path_segments(int u,int v,bool edge_values=false) const {
-    check_vertex(u); check_vertex(v);
-    std::vector<PathSegment> left,right;
-    while(head_[u]!=head_[v]) {
-      if(depth_[head_[u]]>=depth_[head_[v]]) {
-        left.push_back({pos_[head_[u]],pos_[u]+1,true});
-        u=parent_[head_[u]];
-      } else {
-        right.push_back({pos_[head_[v]],pos_[v]+1,false});
-        v=parent_[head_[v]];
-      }
+  // Return the sum of vertex values on the path from u to v.
+  long long path_query(int u, int v) {
+    check_vertex(u);
+    check_vertex(v);
+    long long res = 0;
+    while (top_[u] != top_[v]) {
+      if (dep_[top_[u]] < dep_[top_[v]]) std::swap(u, v);
+      res += seg_->range_sum(dfn_[top_[u]], dfn_[u] + 1);
+      u = fa_[top_[u]];
     }
-    if(depth_[u]>=depth_[v]) {
-      int l=pos_[v]+(edge_values?1:0);
-      if(l<pos_[u]+1) left.push_back({l,pos_[u]+1,true});
-    } else {
-      int l=pos_[u]+(edge_values?1:0);
-      if(l<pos_[v]+1) right.push_back({l,pos_[v]+1,false});
-    }
-    for(auto it=right.rbegin();it!=right.rend();++it) left.push_back(*it);
-    return left;
+    if (dep_[u] > dep_[v]) std::swap(u, v);
+    res += seg_->range_sum(dfn_[u], dfn_[v] + 1);
+    return res;
+  }
+
+  // Add val to every vertex in the subtree rooted at u.
+  void subtree_update(int u, long long val) {
+    check_vertex(u);
+    seg_->range_add(dfn_[u], dfn_[u] + sz_[u], val);
+  }
+
+  // Return the sum of vertex values in the subtree rooted at u.
+  long long subtree_query(int u) {
+    check_vertex(u);
+    return seg_->range_sum(dfn_[u], dfn_[u] + sz_[u]);
   }
 
  private:
-  void check_index(int u) const { assert(0<=u && u<size()); }
+  void check_index(int u) const {
+    assert(0 <= u && u < size());
+  }
+
   void check_built() const { assert(built_); }
-  void check_vertex(int u) const { check_built(); check_index(u); }
+
+  void check_vertex(int u) const {
+    check_built();
+    check_index(u);
+  }
+
+  // First tree traversal: fa, dep, sz and son.
+  // The iterative order avoids stack overflow on a chain-shaped tree.
+  void dfs1(int root) {
+    fa_.assign(size(), -1);
+    dep_.assign(size(), 0);
+    sz_.assign(size(), 1);
+    son_.assign(size(), -1);
+    order_.clear();
+    order_.reserve(size());
+
+    fa_[root] = root;
+    order_.push_back(root);
+    for (int i = 0; i < static_cast<int>(order_.size()); ++i) {
+      int u = order_[i];
+      for (int v : graph_[u]) {
+        if (v == fa_[u]) continue;
+        assert(fa_[v] == -1);
+        fa_[v] = u;
+        dep_[v] = dep_[u] + 1;
+        order_.push_back(v);
+      }
+    }
+    assert(static_cast<int>(order_.size()) == size());
+
+    for (int i = static_cast<int>(order_.size()) - 1; i >= 0; --i) {
+      int u = order_[i];
+      int best = 0;
+      for (int v : graph_[u]) {
+        if (fa_[v] != u) continue;
+        sz_[u] += sz_[v];
+        if (sz_[v] > best) {
+          best = sz_[v];
+          son_[u] = v;
+        }
+      }
+    }
+  }
+
+  // Second traversal: heavy child first, so every subtree is contiguous.
+  // This is the iterative equivalent of the original recursive dfs2().
+  void dfs2(int root, int chain_top) {
+    top_.assign(size(), -1);
+    dfn_.assign(size(), -1);
+    rnk_.assign(size(), -1);
+    tim_ = 0;
+
+    std::vector<std::pair<int, int>> st{{root, chain_top}};
+    while (!st.empty()) {
+      auto [u, tp] = st.back();
+      st.pop_back();
+
+      top_[u] = tp;
+      dfn_[u] = tim_;
+      rnk_[tim_++] = u;
+
+      // Push light children in reverse adjacency order. The heavy child is
+      // pushed last, therefore processed first, matching recursive dfs2().
+      for (int i = static_cast<int>(graph_[u].size()) - 1; i >= 0; --i) {
+        int v = graph_[u][i];
+        if (fa_[v] == u && v != son_[u]) st.push_back({v, v});
+      }
+      if (son_[u] != -1) st.push_back({son_[u], tp});
+    }
+    assert(tim_ == size());
+  }
 
   std::vector<std::vector<int>> graph_;
-  std::vector<int> parent_,depth_,size_,heavy_,head_,pos_,vertex_at_;
+  std::vector<int> fa_, dep_, sz_, son_;
+  std::vector<int> top_, dfn_, rnk_, order_;
+  int tim_;
   bool built_;
+  std::unique_ptr<LazySegmentTree> seg_;
 };
 
 }  // namespace CPCL
