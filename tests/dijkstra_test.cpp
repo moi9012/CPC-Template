@@ -43,7 +43,7 @@ int main() {
   large.add_edge(1, 2, LLONG_MAX / 8);
   const auto& large_dist = large.run(0);
   assert(large_dist[1] == LLONG_MAX / 8);
-  assert(large_dist[2] == LLONG_MAX / 4);
+  assert(large_dist[2] == LLONG_MAX / 4 - 1);
 
   // Randomized differential tests against Bellman-Ford.
   std::mt19937_64 rng(0xD1A57AULL);
