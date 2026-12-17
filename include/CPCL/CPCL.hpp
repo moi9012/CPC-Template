@@ -2,3 +2,4 @@
 // CPCL (Competitive Programming Library) umbrella header.
 #include <CPCL/DS/BIT.hpp>
 #include <CPCL/DS/DSU.hpp>
+#include <CPCL/DS/SegmentTree.hpp>
