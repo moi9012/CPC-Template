@@ -56,7 +56,7 @@ Matrix mul(const Matrix &A, const Matrix &B, ll p) {
 Matrix mat_pow(Matrix A, ll n, ll p) {
   // 初始化结果为单位矩阵（对角线为 1）
   Matrix res(A.n, A.n);
-  for (int i = 0; i < A.n; ++i) res.mat[i][i] = 1;
+  for (int i = 0; i < A.n; ++i) res.mat[i][i] = 1 % p;
 
   // 快速幂主体
   while (n > 0) {
