@@ -3,35 +3,40 @@
 #include <string>
 #include <vector>
 
-// Standalone OJ version of CPCL::FenwickTree.
-// No CPCL installation or extra header files are required.
+// Standalone OJ version of the original 1-based CPCL::BIT interface.
 namespace CPCL {
 template <class T = long long>
 class BIT {
  public:
-  explicit BIT(int n = 0) : n_(n), bit_(n + 1, T{}) {}
-  explicit BIT(const std::vector<T>& a)
-      : n_(static_cast<int>(a.size())), bit_(n_ + 1, T{}) {
-    for (int i = 0; i < n_; ++i) {
-      bit_[i + 1] += a[i];
-      int p = (i + 1) + ((i + 1) & -(i + 1));
-      if (p <= n_) bit_[p] += bit_[i + 1];
+  int n;
+  std::vector<T> tr;
+
+  explicit BIT(int _n = 0) : n(_n), tr(n + 1, T{}) {}
+
+  explicit BIT(const std::vector<T>& values)
+      : n(static_cast<int>(values.size())), tr(n + 1, T{}) {
+    for (int i = 1; i <= n; ++i) {
+      tr[i] += values[i - 1];
+      const int p = i + lowbit(i);
+      if (p <= n) tr[p] += tr[i];
     }
   }
-  void add(int i, T delta) {
-    for (++i; i <= n_; i += i & -i) bit_[i] += delta;
+
+  int lowbit(int x) const { return x & -x; }
+
+  void add(int x, T c) {
+    for (; x <= n; x += lowbit(x)) tr[x] += c;
   }
-  T prefix_sum(int r) const {
-    T result{};
-    for (; r > 0; r -= r & -r) result += bit_[r];
-    return result;
+
+  T query(int x) const {
+    T res{};
+    for (; x > 0; x -= lowbit(x)) res += tr[x];
+    return res;
   }
-  T range_sum(int l, int r) const {
-    return prefix_sum(r) - prefix_sum(l);
-  }
+
+  T query(int l, int r) const { return query(r) - query(l - 1); }
+
  private:
-  int n_;
-  std::vector<T> bit_;
 };
 }  // namespace CPCL
 
@@ -50,15 +55,15 @@ int main(int argc, char** argv) {
   std::vector<long long> a(n);
   for (auto& x : a) std::cin >> x;
   CPCL::BIT<long long> bit(a);
+
   while (q--) {
     int type, x, y;
     std::cin >> type >> x >> y;
     if (type == 1) {
-      --x;
-      bit.add(x, static_cast<long long>(y) - a[x]);
-      a[x] = y;
+      bit.add(x, static_cast<long long>(y) - a[x - 1]);
+      a[x - 1] = y;
     } else {
-      std::cout << bit.range_sum(x - 1, y) << '\n';
+      std::cout << bit.query(x, y) << '\\n';
     }
   }
 }
