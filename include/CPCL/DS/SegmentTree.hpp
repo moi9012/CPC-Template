@@ -120,22 +120,7 @@ struct SegmentTree {
     return find_first(u << 1 | 1, ql, qr, V);
   }
 
-  // ========== 线段树二分：[ql, qr] 内第一个前缀和 >= V 的下标 ==========
-  // 适用于 a_i >= 0 的场景（保证前缀和单调）
 
-  int find_prefix(int u, int ql, int qr, ll V) {
-    if (qr < tr[u].l || tr[u].r < ql) return -1;
-    if (tr[u].sum < V) return -1;
-    if (tr[u].l == tr[u].r) return tr[u].l;
-
-    push_down(u);
-
-    int res = find_prefix(u << 1, ql, qr, V);
-    if (res != -1) return res;
-    // 注意：若左子树部分命中，右子树的 V 需要减去左子树贡献
-    // 简化版：这里只做「存在性」判断，严格前缀和查找见下方说明
-    return find_prefix(u << 1 | 1, ql, qr, V);
-  }
 };
 
 SegmentTree st;  // ★ 全局变量，避免 12MB 数组爆栈
