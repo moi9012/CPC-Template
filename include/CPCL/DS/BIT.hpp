@@ -1,40 +1,62 @@
 #pragma once
+
 #include <cassert>
 #include <vector>
+
 namespace CPCL {
-// 0-based Fenwick tree. prefix_sum(r) and range_sum(l,r) use half-open ranges.
-// Point add and prefix/range sums: O(log n); vector construction: O(n).
+
+// Fenwick Tree (Binary Indexed Tree).
+// Indices are 1-based. query(x) returns the sum on [1, x],
+// and query(l, r) returns the sum on the closed interval [l, r].
+// add / query: O(log n); vector construction: O(n).
 template <class T = long long>
-class FenwickTree {
+class BIT {
  public:
-  explicit FenwickTree(int n = 0) : n_(n), bit_(n + 1, T{}) {}
-  explicit FenwickTree(const std::vector<T>& values)
-      : n_(static_cast<int>(values.size())), bit_(n_ + 1, T{}) {
-    for (int i = 0; i < n_; ++i) {
-      bit_[i + 1] += values[i];
-      int p = (i + 1) + ((i + 1) & -(i + 1));
-      if (p <= n_) bit_[p] += bit_[i + 1];
+  int n;
+  std::vector<T> tr;
+
+  explicit BIT(int _n = 0) : n(_n), tr(n + 1, T{}) {
+    assert(n >= 0);
+  }
+
+  // Convenience constructor; values[0] corresponds to Fenwick index 1.
+  explicit BIT(const std::vector<T>& values)
+      : n(static_cast<int>(values.size())), tr(n + 1, T{}) {
+    for (int i = 1; i <= n; ++i) {
+      tr[i] += values[i - 1];
+      const int p = i + lowbit(i);
+      if (p <= n) tr[p] += tr[i];
     }
   }
-  int size() const { return n_; }
-  void add(int i, T delta) {
-    assert(0 <= i && i < n_);
-    for (++i; i <= n_; i += i & -i) bit_[i] += delta;
+
+  int size() const { return n; }
+
+  // Extract the lowest set bit.
+  int lowbit(int x) const { return x & -x; }
+
+  // Add c to position x (1 <= x <= n).
+  void add(int x, T c) {
+    assert(1 <= x && x <= n);
+    for (; x <= n; x += lowbit(x)) tr[x] += c;
   }
-  T prefix_sum(int r) const {
-    assert(0 <= r && r <= n_);
-    T result{};
-    for (; r > 0; r -= r & -r) result += bit_[r];
-    return result;
+
+  // Prefix sum on [1, x]. query(0) is the empty prefix.
+  T query(int x) const {
+    assert(0 <= x && x <= n);
+    T res{};
+    for (; x > 0; x -= lowbit(x)) res += tr[x];
+    return res;
   }
-  T range_sum(int l, int r) const {
-    assert(0 <= l && l <= r && r <= n_);
-    return prefix_sum(r) - prefix_sum(l);
+
+  // Range sum on the closed interval [l, r].
+  T query(int l, int r) const {
+    assert(1 <= l && l <= r && r <= n);
+    return query(r) - query(l - 1);
   }
- private:
-  int n_;
-  std::vector<T> bit_;
 };
+
+// Backward-compatible type name; it follows BIT's 1-based interface.
 template <class T = long long>
-using BIT = FenwickTree<T>;
+using FenwickTree = BIT<T>;
+
 }  // namespace CPCL
