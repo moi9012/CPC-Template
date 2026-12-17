@@ -155,6 +155,24 @@ if(CPCL_BUILD_TESTS)
         COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/tests/compare.py
                 $<TARGET_FILE:cpcl_euler_tour_submission>
                 --data ${CMAKE_CURRENT_SOURCE_DIR}/tests/data/euler-tour-problem --timeout 2)
+
+    add_executable(cpcl_hld_test tests/heavy_light_decomposition_test.cpp)
+    target_link_libraries(cpcl_hld_test PRIVATE CPCL::CPCL)
+    add_test(NAME cpcl_hld_unit_test COMMAND cpcl_hld_test)
+    add_executable(cpcl_hld_problem tests/heavy_light_decomposition_runner.cpp)
+    target_link_libraries(cpcl_hld_problem PRIVATE CPCL::CPCL)
+    target_compile_definitions(cpcl_hld_problem PRIVATE CPCL_FILE_IO)
+    add_test(NAME cpcl_hld_problem_tests
+        COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/tests/compare.py
+                $<TARGET_FILE:cpcl_hld_problem>
+                --data ${CMAKE_CURRENT_SOURCE_DIR}/tests/data/hld-problem --timeout 2)
+    add_executable(cpcl_hld_submission_oj submissions/path-queries-ii.cpp)
+    add_executable(cpcl_hld_submission submissions/path-queries-ii.cpp)
+    target_compile_definitions(cpcl_hld_submission PRIVATE CPCL_FILE_IO)
+    add_test(NAME cpcl_hld_submission_tests
+        COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/tests/compare.py
+                $<TARGET_FILE:cpcl_hld_submission>
+                --data ${CMAKE_CURRENT_SOURCE_DIR}/tests/data/hld-problem --timeout 2)
 endif()
 include(GNUInstallDirs)
 include(CMakePackageConfigHelpers)
