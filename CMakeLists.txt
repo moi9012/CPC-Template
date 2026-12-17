@@ -104,6 +104,24 @@ if(CPCL_BUILD_TESTS)
                 $<TARGET_FILE:cpcl_dinic_submission>
                 --data ${CMAKE_CURRENT_SOURCE_DIR}/tests/data/dinic-problem --timeout 2)
 
+    add_executable(cpcl_mcmf_test tests/mcmf_test.cpp)
+    target_link_libraries(cpcl_mcmf_test PRIVATE CPCL::CPCL)
+    add_test(NAME cpcl_mcmf_unit_test COMMAND cpcl_mcmf_test)
+    add_executable(cpcl_mcmf_problem tests/mcmf_runner.cpp)
+    target_link_libraries(cpcl_mcmf_problem PRIVATE CPCL::CPCL)
+    target_compile_definitions(cpcl_mcmf_problem PRIVATE CPCL_FILE_IO)
+    add_test(NAME cpcl_mcmf_problem_tests
+        COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/tests/compare.py
+                $<TARGET_FILE:cpcl_mcmf_problem>
+                --data ${CMAKE_CURRENT_SOURCE_DIR}/tests/data/mcmf-problem --timeout 2)
+    add_executable(cpcl_mcmf_submission_oj submissions/min-cost-max-flow.cpp)
+    add_executable(cpcl_mcmf_submission submissions/min-cost-max-flow.cpp)
+    target_compile_definitions(cpcl_mcmf_submission PRIVATE CPCL_FILE_IO)
+    add_test(NAME cpcl_mcmf_submission_tests
+        COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/tests/compare.py
+                $<TARGET_FILE:cpcl_mcmf_submission>
+                --data ${CMAKE_CURRENT_SOURCE_DIR}/tests/data/mcmf-problem --timeout 2)
+
     add_executable(cpcl_dijkstra_test tests/dijkstra_test.cpp)
     target_link_libraries(cpcl_dijkstra_test PRIVATE CPCL::CPCL)
     add_test(NAME cpcl_dijkstra_unit_test COMMAND cpcl_dijkstra_test)
