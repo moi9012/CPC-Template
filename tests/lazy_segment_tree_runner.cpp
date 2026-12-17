@@ -3,8 +3,9 @@
 using namespace std;
 int main(int argc,char** argv){
 #ifdef CPCL_FILE_IO
- if(argc<2)return 2; string name=argv[1]; ifstream in(name+".in"); ofstream out(name+".out");
- if(!in||!out)return 2; cin.rdbuf(in.rdbuf()); cout.rdbuf(out.rdbuf());
+ if(argc!=2)return 2; string name=argv[1];
+ if(freopen((name+".in").c_str(),"r",stdin)==nullptr)return 2;
+ if(freopen((name+".out").c_str(),"w",stdout)==nullptr)return 2;
 #endif
  ios::sync_with_stdio(false); cin.tie(nullptr);
  int T; if(!(cin>>T))return 0;

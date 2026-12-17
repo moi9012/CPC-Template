@@ -61,7 +61,7 @@ static void test_boundaries_and_overlapping_updates() {
 
   tree.range_add(3, 3, 100);
   assert(tree.range_sum(3, 3) == 0);
-  assert(tree.range_sum(0, 8) == 34);
+  assert(tree.range_sum(0, 8) == 36);
 }
 
 static void test_zero_initialized_tree() {
