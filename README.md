@@ -5,7 +5,7 @@ A reusable, header-only **C++17 Competitive Programming Library** and algorithm 
 
 > **Status: CPCL 4.0 is under development**
 >
-> Version 3.1 remains the latest stable release. The `cpl-4.0` branch is building a
+> Version 3.1 remains the latest stable release. The `cpc-4.0` branch is building a
 > reusable header-only library with direct `#include <CPCL/...>` usage and CMake integration.
 > Existing standalone algorithm templates are being preserved during the migration.
 
@@ -71,9 +71,28 @@ int main() {
 ### CMake subdirectory integration
 
 ```cmake
-add_subdirectory(path/to/CPCL)
-target_link_libraries(your_target PRIVATE CPCL::Library)
+add_subdirectory(path/to/CPC-Template)
+target_link_libraries(your_target PRIVATE CPCL::CPCL)
 ```
+
+### Install and use from another CMake project
+
+Install CPCL:
+
+```bash
+cmake -S . -B build -DCMAKE_INSTALL_PREFIX=/your/prefix
+cmake --build build
+cmake --install build
+```
+
+In the consuming project:
+
+```cmake
+find_package(CPCL CONFIG REQUIRED)
+target_link_libraries(your_target PRIVATE CPCL::CPCL)
+```
+
+If needed, set `CMAKE_PREFIX_PATH` to the installation prefix.
 
 ### Build and run tests
 
