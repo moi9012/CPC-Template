@@ -5,3 +5,4 @@
 #include <CPCL/DS/SegmentTree.hpp>
 #include <CPCL/DS/SparseTable.hpp>
 #include <CPCL/Graph/Dijkstra.hpp>
+#include <CPCL/Tree/LCA.hpp>
