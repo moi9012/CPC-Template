@@ -11,3 +11,5 @@ Data-structure suites use a 2-second per-case timeout. Mature suites target 20�
 | DSU | [CSES 1676 — Road Construction](https://cses.fi/problemset/task/1676/) | 25 | 15 / 10 | 2 s |
 | BIT | [CSES 1648 — Dynamic Range Sum Queries](https://cses.fi/problemset/task/1648/) | 25 | 15 / 10 | 2 s |
 | Segment Tree | [CSES 1649 — Dynamic Range Minimum Queries](https://cses.fi/problemset/task/1649/) | 25 | 15 / 10 | 2 s |
+
+| Lazy Segment Tree | Range Add / Range Sum (25 embedded scenarios) | 1 fixture | 1 / 0 | 2 s |

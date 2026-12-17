@@ -37,6 +37,13 @@ if(CPCL_BUILD_TESTS)
     add_executable(cpcl_lazy_segment_tree_test tests/lazy_segment_tree_test.cpp)
     target_link_libraries(cpcl_lazy_segment_tree_test PRIVATE CPCL::CPCL)
     add_test(NAME cpcl_lazy_segment_tree_unit_test COMMAND cpcl_lazy_segment_tree_test)
+    add_executable(cpcl_lazy_segment_tree_problem tests/lazy_segment_tree_runner.cpp)
+    target_link_libraries(cpcl_lazy_segment_tree_problem PRIVATE CPCL::CPCL)
+    target_compile_definitions(cpcl_lazy_segment_tree_problem PRIVATE CPCL_FILE_IO)
+    add_test(NAME cpcl_lazy_segment_tree_problem_tests
+        COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/tests/compare.py
+                $<TARGET_FILE:cpcl_lazy_segment_tree_problem>
+                --data ${CMAKE_CURRENT_SOURCE_DIR}/tests/data/lazy-segment-tree-problem --timeout 2)
     add_executable(cpcl_segment_tree_problem tests/segment_tree_runner.cpp)
     target_link_libraries(cpcl_segment_tree_problem PRIVATE CPCL::CPCL)
     target_compile_definitions(cpcl_segment_tree_problem PRIVATE CPCL_FILE_IO)
