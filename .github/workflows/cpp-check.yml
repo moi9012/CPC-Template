@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - main
+      - cpc-4.0
   pull_request:
     branches:
       - main
@@ -38,17 +39,32 @@ jobs:
           fi
 
           echo "Found ${#files[@]} C++ files."
-
           failed=0
 
           for file in "${files[@]}"; do
             echo "::group::Checking $file"
-
-            if ! g++ -std=gnu++17 -fsyntax-only "$file"; then
+            if ! g++ -std=gnu++17 -I./include -fsyntax-only "$file"; then
               echo "::error file=$file::Compilation failed"
               failed=1
             fi
+            echo "::endgroup::"
+          done
 
+          # These submissions must compile without CPCL include paths.
+          for file in \
+            submissions/bit-dynamic-range-sum.cpp \
+            submissions/segment-tree-dynamic-range-minimum.cpp \
+            submissions/sparse-table-static-range-min-max.cpp \
+            submissions/dijkstra-shortest-routes.cpp \
+            submissions/lca-company-queries-ii.cpp \
+            submissions/tree-diameter.cpp \
+            submissions/subtree-queries.cpp \
+            submissions/path-queries-ii.cpp; do
+            echo "::group::Standalone OJ check: $file"
+            if ! g++ -std=gnu++17 -fsyntax-only "$file"; then
+              echo "::error file=$file::Standalone OJ compilation failed"
+              failed=1
+            fi
             echo "::endgroup::"
           done
 
@@ -56,5 +72,4 @@ jobs:
             echo "Some C++ files failed compilation."
             exit 1
           fi
-
           echo "All C++ files passed!"
