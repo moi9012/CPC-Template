@@ -16,3 +16,5 @@ Default timeout is 1 second; data-structure suites may use 2 seconds. A mature s
 |---|---|---:|---:|---:|
 | DSU | [CSES 1676 — Road Construction](https://cses.fi/problemset/task/1676/) | 25 | 15 / 10 | 2 s |
 | BIT | [CSES 1648 — Dynamic Range Sum Queries](https://cses.fi/problemset/task/1648/) | 25 | 15 / 10 | 2 s |
+
+The BIT suite also contains a small number of signed-value extension cases outside the original CSES input bounds to verify the generic header's behavior.

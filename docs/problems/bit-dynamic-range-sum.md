@@ -41,4 +41,4 @@ int main() {
 }
 ```
 
-The 25 checked-in cases comprise 15 designed cases and 10 fixed-seed random cases. Expected answers use an independent iterative segment-tree reference, not the Fenwick implementation. They are CPCL regression data, not official hidden CSES judge files.
+The 25 checked-in cases comprise 15 designed cases and 10 fixed-seed random cases. Expected answers use an independent iterative segment-tree reference, not the Fenwick implementation. They are CPCL regression data, not official hidden CSES judge files. A few extra cases use zero or negative values to exercise the generic data structure beyond the CSES input bounds; these are extension tests, not valid CSES judge inputs.
