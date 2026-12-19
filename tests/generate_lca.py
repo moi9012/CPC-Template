@@ -41,7 +41,7 @@ def main():
     # Singleton, tiny, chain, star, and balanced trees.
     cases.append([0])
     cases.append([0, 0])
-    cases.append([0, 1, 2, 3, 4, 5, 6, 7, 8, 9])
+    cases.append([0] + list(range(9)))
     cases.append([0] + [0] * 39)
     cases.append([0] + [(v - 1) // 2 for v in range(1, 64)])
 

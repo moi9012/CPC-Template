@@ -40,5 +40,4 @@ def main():
   answers += list(map(str,ans))
  OUT.mkdir(parents=True,exist_ok=True);(OUT/"01.in").write_text("\n".join(lines)+"\n");(OUT/"01.ans").write_text("\n".join(answers)+"\n")
  print(f"Generated {len(cases)} cases")
-}
 if __name__=="__main__":main()

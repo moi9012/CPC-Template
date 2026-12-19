@@ -1,6 +1,5 @@
 #!/usr/bin/env python3
 """Generate Euler-phi and Mobius fixtures using independent trial division."""
-from math import gcd
 from pathlib import Path
 
 OUT = Path(__file__).parent / "data" / "phi-mobius-problem"
@@ -20,21 +19,28 @@ class LCG:
 
 
 def phi_mu(n):
-    phi = sum(gcd(x, n) == 1 for x in range(1, n + 1))
+    if n == 1:
+        return 1, 1
+    phi = n
     x = n
     sign = 1
     p = 2
     while p * p <= x:
         if x % p == 0:
-            x //= p
-            sign = -sign
-            if x % p == 0:
-                return phi, 0
+            phi -= phi // p
+            exponent = 0
             while x % p == 0:
                 x //= p
+                exponent += 1
+            if exponent > 1:
+                sign = 0
+            elif sign != 0:
+                sign = -sign
         p += 1
     if x > 1:
-        sign = -sign
+        phi -= phi // x
+        if sign != 0:
+            sign = -sign
     return phi, sign
 
 

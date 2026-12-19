@@ -20,7 +20,7 @@ Matrix mul(const Matrix &A, const Matrix &B, ll p) {
 
 Matrix mat_pow(Matrix A, ll n, ll p) {
   Matrix res(A.n, A.n);
-  for (int i = 0; i < A.n; ++i) res.mat[i][i] = 1;
+  for (int i = 0; i < A.n; ++i) res.mat[i][i] = 1 % p;
   while (n > 0) {
     if (n & 1) res = mul(res, A, p);
     A = mul(A, A, p);

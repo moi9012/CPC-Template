@@ -123,48 +123,9 @@ struct SegmentTree {
 
 };
 
-SegmentTree st;  // ★ 全局变量，避免 12MB 数组爆栈
-
-int main() {
-  ios::sync_with_stdio(false);
-  cin.tie(nullptr);
-
-  int N, Q;
-  cin >> N >> Q;
-
-  vector<ll> a(N);
-  for (int i = 0; i < N; ++i) cin >> a[i];
-
-  st.build(1, 0, N - 1, a);
-
-  while (Q--) {
-    int T;
-    cin >> T;
-    if (T == 0) {
-      int l, r;
-      ll b, c;
-      cin >> l >> r >> b >> c;
-      st.update(1, l, r - 1, b % MOD, c % MOD);  // [l, r) -> [l, r-1]
-    } else if (T == 1) {
-      int l, r;
-      cin >> l >> r;
-      cout << st.query_sum(1, l, r - 1) << '\n';
-    } else if (T == 2) {
-      // 扩展：区间最大值
-      int l, r;
-      cin >> l >> r;
-      cout << st.query_max(1, l, r - 1) << '\n';
-    } else {
-      // 扩展：找第一个 >= V
-      int l;
-      ll V;
-      cin >> l >> V;
-      int ans = st.find_first(1, l, N - 1, V);
-      cout << (ans == -1 ? N : ans) << '\n';
-    }
-  }
-  return 0;
-}
+// Keep the historical convenience instance for existing CPCL examples, but
+// leave executable I/O out of the library header.
+inline SegmentTree st;  // avoid putting the large tree on the stack
 
 /*
  * ============================================================================================

@@ -81,7 +81,9 @@ def main() -> int:
                     text=True,
                     timeout=args.timeout,
                     check=False,
-                    preexec_fn=set_memory_limit,
+                    # macOS does not support RLIMIT_AS; the per-case timeout
+                    # still applies there, while Linux CI keeps the memory cap.
+                    preexec_fn=set_memory_limit if sys.platform != "darwin" else None,
                 )
             except subprocess.TimeoutExpired:
                 print(f"[TLE] {case}: exceeded {args.timeout:.2f}s")
