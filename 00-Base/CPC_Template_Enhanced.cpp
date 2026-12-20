@@ -32,8 +32,8 @@ using ull = unsigned long long;
 using pii = pair<int, int>;
 using pll = pair<ll, ll>;
 
-#define range(i, a, b) for (int i = (a); i <= (b); ++i)
-#define drange(i, a, b) for (int i = (a); i >= (b); --i)
+#define range(i, a, b) for (int i = (a); i < (b); ++i)
+#define drange(i, a, b) for (int i = (a); i > (b); --i)
 #define pb push_back
 #define mp make_pair
 #define fi first
