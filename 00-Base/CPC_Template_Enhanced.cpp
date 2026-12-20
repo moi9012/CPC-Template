@@ -31,9 +31,13 @@ using ll = long long;
 using ull = unsigned long long;
 using pii = pair<int, int>;
 using pll = pair<ll, ll>;
+using vi = vector<int>;
+using vl = vector<ll>;
+using vvi = vector<vector<int>>;
+using vvl = vector<vector<ll>>;
 
-#define range(i, a, b) for (int i = (a); i < (b); ++i)
-#define drange(i, a, b) for (int i = (a); i > (b); --i)
+#define range(x, a, b) for (int x = (a); x <= (b); ++x)
+#define drange(x, a, b) for (int x = (a); x >= (b); --x)
 #define pb push_back
 #define mp make_pair
 #define fi first
@@ -42,6 +46,7 @@ using pll = pair<ll, ll>;
 #define sz(x) ((int)x.size())
 #define pq priority_queue
 #define eb emplace_back
+#define str string
 
 [[maybe_unused]] const int MOD = 1e9 + 7;
 [[maybe_unused]] const int INF = 0x3f3f3f3f;
