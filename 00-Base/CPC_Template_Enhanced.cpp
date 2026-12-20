@@ -36,8 +36,8 @@ using vl = vector<ll>;
 using vvi = vector<vector<int>>;
 using vvl = vector<vector<ll>>;
 
-#define range(x, a, b) for (int x = (a); x <= (b); ++x)
-#define drange(x, a, b) for (int x = (a); x >= (b); --x)
+#define range(x, a, b) for (int x = (a); x < (b); ++x)
+#define drange(x, a, b) for (int x = (a); x > (b); --x)
 #define pb push_back
 #define mp make_pair
 #define fi first
