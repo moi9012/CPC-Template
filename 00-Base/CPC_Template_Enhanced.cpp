@@ -39,6 +39,7 @@ using pll = pair<ll, ll>;
 #define fi first
 #define se second
 #define all(x) x.begin(), x.end()
+#define sz(x) ((int)(x).size())
 
 [[maybe_unused]] const int MOD = 1e9 + 7;
 [[maybe_unused]] const int INF = 0x3f3f3f3f;
