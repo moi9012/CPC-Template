@@ -32,14 +32,16 @@ using ull = unsigned long long;
 using pii = pair<int, int>;
 using pll = pair<ll, ll>;
 
-#define rep(i, a, b) for (int i = (a); i <= (b); ++i)
-#define per(i, a, b) for (int i = (a); i >= (b); --i)
+#define range(i, a, b) for (int i = (a); i <= (b); ++i)
+#define drange(i, a, b) for (int i = (a); i >= (b); --i)
 #define pb push_back
 #define mp make_pair
 #define fi first
 #define se second
 #define all(x) x.begin(), x.end()
-#define sz(x) ((int)(x).size())
+#define sz(x) ((int)x.size())
+#define pq priority_queue
+#define eb emplace_back
 
 [[maybe_unused]] const int MOD = 1e9 + 7;
 [[maybe_unused]] const int INF = 0x3f3f3f3f;
