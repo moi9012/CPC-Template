@@ -61,7 +61,8 @@ using vvl = vector<vector<ll>>;
  * paths), 二分查找 (binary search), 模拟实现 (implementation), 动态规划 (dp),
  * 数论 (number theory), 组合数学 (combinatorics), 排序 (sortings), 深度优先搜索
  * (dfs and similar), 哈希 (hashing), 分治 (divide and conquer)
- * 编者注：假如题目算法过于简单，建议写Python, 详见doc目录下的Python.md 
+ * 总计 2 ^ 16 = 32768 种可能的组合考法
+ * 编者注：假如题目算法或实现过于简单，建议写Python, 详见doc目录下的Python.md 
  */
 
 void solve() {
