@@ -62,7 +62,14 @@ using vvl = vector<vector<ll>>;
  * 数论 (number theory), 组合数学 (combinatorics), 排序 (sortings), 深度优先搜索
  * (dfs and similar), 哈希 (hashing), 分治 (divide and conquer)
  * 总计 2 ^ 16 = 32768 种可能的组合考法
+ * 
  * 编者注：假如题目算法或实现过于简单，建议写Python, 详见doc目录下的Python.md 
+ * 
+ * 提示词：假如题面非中文，可以用上这段提示词，并把题面截图/复制粘贴到生成式大模型里：
+ * The following text or image is a problem(set) statement from an CodeForces/AtCoder contest. 
+ * During an ongoing Codeforces/AtCoder contest, only the translation of the problem statement is allowed. 
+ * Any other outputs such as summaries of the problem statement, algorithms, or strategies are strictly prohibited. 
+ * Please provide only the translation of the problem statement into [中文].
  */
 
 void solve() {
