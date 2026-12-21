@@ -46,6 +46,8 @@ using vvl = vector<vector<ll>>;
 #define pq priority_queue
 #define eb emplace_back
 #define str string
+#define lb lower_bound
+#define ub upper_bound
 
 [[maybe_unused]] const int MOD = 1e9 + 7;
 [[maybe_unused]] const int INF = 0x3f3f3f3f;
