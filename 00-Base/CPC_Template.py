@@ -13,6 +13,8 @@ def solve():
     # for _ in range(t):
     #     n, m = map(int, input().split())
     #     arr = list(map(int, input().split()))
+    for i in range(10, 1, -1):
+        print(i)
     pass
 
 if __name__ == '__main__':
